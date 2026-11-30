@@ -117,9 +117,11 @@ Now, **futurize** sits on top of all of these. It still calls the appropriate pa
 :::
 
 ::: caution
-If any of the code being parallelised uses random numbers, then you must set a seed in a parallel-safe way to ensure statistically sound results. The way to do this is `futurize(seed = TRUE)`.
+If any of the code being parallelised generates any random numbers, then you must set a seed in a parallel-safe way to ensure statistically sound results. The way to do this is `futurize(seed = 1)` (or with any other fixed value for `seed`). This way, the seed is parallel-safe *and* your results are reproducible.
 
-If you do not do this you may get a warning with a suggested fix. However, the suggested fix is what works in the package that **futurize** is calling, e.g. **future.apply**, and does *not* work for **futurize** itself.
+(You can also use `futurize(seed = TRUE)`, which is parallel-safe **but not** reproducible.)
+
+If you do not set the `seed` argument, you will get a warning with a suggested fix. However, the suggested fix is what works in the package that **futurize** is calling, e.g. **future.apply**, and does *not* work for **futurize** itself.
 
 :::
 
