@@ -1,7 +1,7 @@
 ---
 title: 'Base R optimisations'
 teaching: 30
-exercises: 20
+exercises: 10
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions 
@@ -58,15 +58,7 @@ How many function calls are there in the above `for` loop?
 
 `for` loops tend to be slow in R, not because `for` itself is slow, but because loops have far more function calls than their vectorised alternatives, each with overhead.
 
-:::::: challenge
-## Exercise: loop vs. vector (10 mins)
-Use `bench::mark()` to compare the performance of the vectorised `x <- x + 1` vs. `for` loop version. Try varying the size of the input vector. 
-
-::: hint
-Wrap each version in a function, to make calling `bench::mark()` cleaner (see the callout in the [microbenchmarking episode](episodes/optimisation-base-r) for deatils).
-:::
-
-::: solution
+Let's benchmark to see the difference, wrapping each in a function so the the value of `x` in the global environment doesn't change:
 
 ```{r}
 vect <- function(x) {
@@ -87,8 +79,7 @@ bench::mark(
 )
 ```
 
-:::
-::::::
+The vectorised version is about 200x faster.
 
 ## Vectorised code
 
@@ -114,19 +105,13 @@ lengths(res)
 
 :::::: challenge
 
-## Exercise 2: Variance (10 mins)
+## Variance (10 mins)
 
 Write a function, `variance` to compute the variance of a numeric vector, `x`, of length `n`, making use of R's built in vectorisation.
 
 $$
 Var(x) = \frac{1}{n-1}\sum_{i=1}^n(x_i - \bar{x})^2
 $$
-Microbenchmark your approach compared to the base R `var()` implementation, with `x <- runif(10000)`. Why do you think the built-in version is faster?
-
-::: hint
-Look at the source code for `var`.
-:::
-
 
 ::: solution
 ```{r}
