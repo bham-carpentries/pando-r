@@ -158,7 +158,15 @@ When thinking about how our code scales to bigger, we need to consider what we m
 
 `bench::press()` compares a function over a grid of parameters.
 The parameters you want to set are given as named arguments and a grid of all possible combinations is automatically created. 
-The code to benchmark is then given by one unnamed expression
+The code to benchmark is then given by one unnamed expression.
+
+Consider, for example, the `gl()` function. `gl(n, k)` generates a factor by specifying the pattern of its levels, where `n` is the number of levels and `k` is the number of replications, e.g.
+
+```{r}
+gl(2, 3)
+```
+
+We can use `bench::press()` to compare its performance over different values of `n` and `k`:
 
 
 ```{r}
@@ -175,21 +183,22 @@ bp
 ::::::: challenge
 ## Exercise 2 (5 mins)
 
-`gl(n, k)` generates a factor by specifying the pattern of its levels, where `n` is the number of levels and `k` is the number of replications, e.g.
+Looking at `bp` created above.
 
-```{r}
-gl(2, 3)
-```
-
-Looking at `bp` created above, increasing which of `n` or `k` has the biggest impact on the performance of `gl()`?
+1. For each fixed value of `n`, what is the effect of increasing `k`?
+2. For each fixed value of `k`, what is the effect of increasing `n`?
+3. Increasing which of `n` (number of levels) or `k` (number of replications) has the biggest impact on the performance of `gl()`?
 
 ::: hint
-You can rearrange the order of the rows (e.g. by `n` or `k` or `median`) to see patterns a different way.
-:::
+`plot(bp)` is useful for visualising all the benchmarks together.
 
+You can also rearrange the order of the rows (e.g. by `n` or `k` or `median`) to see patterns a different way.
+:::
 
 ::: solution
 Increasing `n` has the biggest impact. An order of magnitude increase in `n` for a fixed `k` leads to an order of magnitude increase in time.
+
+This is because the expensive part of `gl()` is creating the factor level labels, and that scales only in `n` (this involves converting integers to character strings). Increasing `k` creates copies of integers, and that is very cheap.
 :::
 :::::::
 

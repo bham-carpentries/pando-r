@@ -103,6 +103,9 @@ Testing should already be an integral part of your development process. It helps
 
 ## Overview of testing in R
 
+You (almost certainly) already test your code. You write code, run it and check its outputs (maybe for a few different inputs). Maybe you also use print statements for debugging.
+Unit testing is a framework for make your informal testing systematic and scalable, by comparing actual and expected results.
+
 There are a couple of excellent R packages for testing code with unit tests.
 If you are writing your code as part of a package, the infrastructure provided by [**testthat**](https://testthat.r-lib.org) package is very good and very easy to use, particularly in conjunction with the [**usethis**](https://usethis.r-lib.org) package. The [testing basics chapter](https://r-pkgs.org/testing-basics.html) in the R Packages book gives a good introduction. 
 

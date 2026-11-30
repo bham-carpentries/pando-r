@@ -77,7 +77,7 @@ There are multiple approaches to profiling. Most programming languages have one 
 
 ### Manual profiling
 
-Similar to using `print()` for debugging, manually timing sections of code can provide a rudimentary form of profiling.
+Manually timing sections of code can provide a rudimentary form of profiling.
 
 ```R
 t_a <- proc.time()["elapsed"]
@@ -113,9 +113,7 @@ This allows functions that occupy a disproportionate amount of the total runtime
 
 Line-level profiling provides greater granularity, analysing where time is being spent with respect to individual lines of code. This will identify individual lines of code that occupy an disproportionate amount of the total runtime.
 
-::: callout
-If you are familiar with other programming languages, you may be aware that they may have different tools for function-level and line-level profiling (e.g. Python has **cProfile** for function-level profiling and **line_profiler** for line-level profiling, as well as different packages for visualising, e.g. **snakeviz** and **viztracer**). However, in R, we have one main package for profiling, **profvis**, which combines both function-level and line-level profiling, as well as the timing and the visualisation. Working with **profvis** is the subject of the [next episode](profiling-profvis.md).
-:::
+In R, we have one main package for profiling, **profvis**, which combines both function-level and line-level profiling, as well as the timing and the visualisation. Working with **profvis** is the subject of the [next episode](profiling-profvis.md).
 
 ## Selecting an appropriate test case
 
@@ -141,9 +139,11 @@ A larger population is likely to amplify any bottlenecks that scale with the pop
 ## Exercise (5 minutes)
 
 Think about a project where you've been working with R.
-Do you know where the time during execution is being spent?
 
-Write a short plan of the approach you would take to investigate and confirm where the majority of time is being spent during its execution.
+Do you know where the time during execution is being spent?
+How would you investigate and confirm where the majority of time is being spent during its execution?
+
+Discuss with the person next to you. 
 
 <!-- TODO should they share this anywhere, should it be discussed within the group? -->
 
