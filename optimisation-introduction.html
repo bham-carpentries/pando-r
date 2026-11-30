@@ -123,7 +123,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress incubator">
-    <div class="progress-bar incubator" role="progressbar" style="width: 33%" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">33%</div>
+    <div class="progress-bar incubator" role="progressbar" style="width: 34%" aria-valuenow="34" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">34%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -383,7 +383,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Introduction to optimisation</h1>
-        <p>Last updated on 2026-11-24 |
+        <p>Last updated on 2026-11-30 |
 
         <a href="https://github.com/bham-carpentries/pando-r/edit/main/episodes/optimisation-introduction.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -575,7 +575,12 @@ previously working functionality. Always verify your changes through
 testing to ensure that the optimisations don’t compromise the
 correctness of your code.</p>
 </section><section><h2 class="section-heading" id="overview-of-testing-in-r">Overview of testing in R<a class="anchor" aria-label="anchor" href="#overview-of-testing-in-r"></a></h2>
-<hr class="half-width"><p>There are a couple of excellent R packages for testing code with unit
+<hr class="half-width"><p>You (almost certainly) already test your code. You write code, run it
+and check its outputs (maybe for a few different inputs). Maybe you also
+use print statements for debugging. Unit testing is a framework for make
+your informal testing systematic and scalable, by comparing actual and
+expected results.</p>
+<p>There are a couple of excellent R packages for testing code with unit
 tests. If you are writing your code as part of a package, the
 infrastructure provided by <a href="https://testthat.r-lib.org" class="external-link"><strong>testthat</strong></a> package
 is very good and very easy to use, particularly in conjunction with the
@@ -671,6 +676,9 @@ function implementation needs correcting).</p>
 <p>Here are two functions and (part-written) associated tests. Which
 functions from the <code>expect_*()</code> family do you need to make
 these tests pass?</p>
+<p>BONUS: There are multiple <code>expect_*</code> functions that pass
+in q3. How many can you find? Which one is the best choice in this case
+and why?</p>
 <div class="codewrapper sourceCode" id="cb13">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -683,9 +691,14 @@ these tests pass?</p>
 <span id="cb13-7"><a href="#cb13-7" tabindex="-1" aria-label="code-block-13-7"></a>  <span class="fu">paste</span>(<span class="st">"Hello"</span>, name)</span>
 <span id="cb13-8"><a href="#cb13-8" tabindex="-1" aria-label="code-block-13-8"></a>}</span>
 <span id="cb13-9"><a href="#cb13-9" tabindex="-1" aria-label="code-block-13-9"></a></span>
-<span id="cb13-10"><a href="#cb13-10" tabindex="-1" aria-label="code-block-13-10"></a>expect_<span class="sc">*</span>(<span class="fu">is_bigger</span>(<span class="dv">6</span>, <span class="dv">3</span>))</span>
-<span id="cb13-11"><a href="#cb13-11" tabindex="-1" aria-label="code-block-13-11"></a>expect_<span class="sc">*</span>(<span class="fu">greeting</span>(<span class="dv">6</span>))</span>
-<span id="cb13-12"><a href="#cb13-12" tabindex="-1" aria-label="code-block-13-12"></a>expect_<span class="sc">*</span>(<span class="fu">greeting</span>(<span class="st">"Ella"</span>), <span class="st">"Hello Ella"</span>)</span></code></pre>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1" aria-label="code-block-13-10"></a><span class="co"># q1</span></span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1" aria-label="code-block-13-11"></a>expect_<span class="sc">*</span>(<span class="fu">is_bigger</span>(<span class="dv">6</span>, <span class="dv">3</span>))</span>
+<span id="cb13-12"><a href="#cb13-12" tabindex="-1" aria-label="code-block-13-12"></a></span>
+<span id="cb13-13"><a href="#cb13-13" tabindex="-1" aria-label="code-block-13-13"></a><span class="co">#q2</span></span>
+<span id="cb13-14"><a href="#cb13-14" tabindex="-1" aria-label="code-block-13-14"></a>expect_<span class="sc">*</span>(<span class="fu">greeting</span>(<span class="dv">6</span>))</span>
+<span id="cb13-15"><a href="#cb13-15" tabindex="-1" aria-label="code-block-13-15"></a></span>
+<span id="cb13-16"><a href="#cb13-16" tabindex="-1" aria-label="code-block-13-16"></a><span class="co"># q3</span></span>
+<span id="cb13-17"><a href="#cb13-17" tabindex="-1" aria-label="code-block-13-17"></a>expect_<span class="sc">*</span>(<span class="fu">greeting</span>(<span class="st">"Ella"</span>), <span class="st">"Hello Ella"</span>)</span></code></pre>
 </div>
 </div>
 </div>
@@ -695,7 +708,7 @@ these tests pass?</p>
 <button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint1" aria-expanded="false" aria-controls="collapseHint1">
   <h4 class="accordion-header" id="headingHint1"> Give me a hint </h4>
 </button>
-<div id="collapseHint1" class="accordion-collapse collapse" aria-labelledby="headingHint1" data-bs-parent="#accordionHint1">
+<div id="collapseHint1" class="accordion-collapse collapse" data-bs-parent="#accordionHint1" aria-labelledby="headingHint1">
 <div class="accordion-body">
 <p>The functions in the <code>expect_*()</code> family are listed in the
 <a href="https://github.com/markvanderloo/tinytest/blob/master/pkg/README.md" class="external-link">tinytest
@@ -709,14 +722,28 @@ documentation</a></p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
-<ul><li><code>expect_true(is_bigger(6, 3))</code></li>
+<ol style="list-style-type: decimal"><li><code>expect_true(is_bigger(6, 3))</code></li>
 <li><code>expect_error(greeting(6))</code></li>
+<li><code>expect_equal(greeting("Ella"), "Hello Ella")</code></li>
+</ol><p>Other tests that pass for q3:</p>
+<ul><li>
+<code>expect_identical</code> # for numeric checks, no
+tolerance</li>
 <li>
-<code>expect_equal(greeting("Ella"), "Hello Ella")</code>
-(<code>expect_identical()</code> and <code>expect_equivalent()</code>
-also pass)</li>
+<code>expect_equivalent</code> # doesn’t check attributes or names,
+allows numerical tolerance</li>
+<li>
+<code>expect_match</code> # for regex, but
+<code>expect_match(greeting("Ella"), "Hello")</code> would also
+pass</li>
+<li>
+<code>expect_equivalent_to_reference</code> # sets up a file to
+check against next time test is run</li>
+<li>
+<code>expect_equal_to_reference</code> # sets up a file to check
+against next time test is run</li>
 </ul></div>
 </div>
 </div>
@@ -802,8 +829,8 @@ any links that you are not going to use.
   "url": "https://bham-carpentries.github.io/pando-r/optimisation-introduction.html",
   "identifier": "https://bham-carpentries.github.io/pando-r/optimisation-introduction.html",
   "dateCreated": "2026-10-05",
-  "dateModified": "2026-11-24",
-  "datePublished": "2026-11-24"
+  "dateModified": "2026-11-30",
+  "datePublished": "2026-11-30"
 }
 
   </script><script>

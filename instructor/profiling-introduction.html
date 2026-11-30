@@ -381,7 +381,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Introduction to profiling</h1>
-        <p>Last updated on 2026-11-24 |
+        <p>Last updated on 2026-11-30 |
 
         <a href="https://github.com/bham-carpentries/pando-r/edit/main/episodes/profiling-introduction.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -510,8 +510,8 @@ Whilst these tools differ, their core functionality can be grouped into
 several categories.</p>
 <div class="section level3">
 <h3 id="manual-profiling">Manual profiling<a class="anchor" aria-label="anchor" href="#manual-profiling"></a></h3>
-<p>Similar to using <code>print()</code> for debugging, manually timing
-sections of code can provide a rudimentary form of profiling.</p>
+<p>Manually timing sections of code can provide a rudimentary form of
+profiling.</p>
 <div class="codewrapper sourceCode" id="cb1">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -565,27 +565,10 @@ total runtime to be quickly identified and investigated.</p>
 time is being spent with respect to individual lines of code. This will
 identify individual lines of code that occupy an disproportionate amount
 of the total runtime.</p>
-<div id="callout3" class="callout">
-<div class="callout-square">
-<i class="callout-icon" data-feather="bell"></i>
-</div>
-<span class="callout-header">Callout</span>
-<div class="callout-inner">
-<div class="callout-content">
-<p>If you are familiar with other programming languages, you may be
-aware that they may have different tools for function-level and
-line-level profiling (e.g. Python has <strong>cProfile</strong> for
-function-level profiling and <strong>line_profiler</strong> for
-line-level profiling, as well as different packages for visualising,
-e.g. <strong>snakeviz</strong> and <strong>viztracer</strong>). However,
-in R, we have one main package for profiling, <strong>profvis</strong>,
-which combines both function-level and line-level profiling, as well as
-the timing and the visualisation. Working with <strong>profvis</strong>
-is the subject of the <a href="profiling-profvis.html">next
-episode</a>.</p>
-</div>
-</div>
-</div>
+<p>In R, we have one main package for profiling,
+<strong>profvis</strong>, which combines both function-level and
+line-level profiling, as well as the timing and the visualisation.
+Working with <strong>profvis</strong> is the subject of the <a href="profiling-profvis.html">next episode</a>.</p>
 </div>
 </section><section><h2 class="section-heading" id="selecting-an-appropriate-test-case">Selecting an appropriate test case<a class="anchor" aria-label="anchor" href="#selecting-an-appropriate-test-case"></a></h2>
 <hr class="half-width"><!-- Profiling runs slower --><p>The act of profiling your code, collecting additional timing metrics
@@ -621,11 +604,11 @@ population, making them easier to identify.</p>
 <div id="exercise-5-minutes" class="callout-inner">
 <h3 class="callout-title">Exercise (5 minutes)</h3>
 <div class="callout-content">
-<p>Think about a project where you’ve been working with R. Do you know
-where the time during execution is being spent?</p>
-<p>Write a short plan of the approach you would take to investigate and
-confirm where the majority of time is being spent during its
-execution.</p>
+<p>Think about a project where you’ve been working with R.</p>
+<p>Do you know where the time during execution is being spent? How would
+you investigate and confirm where the majority of time is being spent
+during its execution?</p>
+<p>Discuss with the person next to you.</p>
 <!-- TODO should they share this anywhere, should it be discussed within the group? -->
 </div>
 </div>
@@ -729,8 +712,8 @@ any links that you are not going to use.
   "url": "https://bham-carpentries.github.io/pando-r/instructor/profiling-introduction.html",
   "identifier": "https://bham-carpentries.github.io/pando-r/instructor/profiling-introduction.html",
   "dateCreated": "2026-10-05",
-  "dateModified": "2026-11-24",
-  "datePublished": "2026-11-24"
+  "dateModified": "2026-11-30",
+  "datePublished": "2026-11-30"
 }
 
   </script><script>
