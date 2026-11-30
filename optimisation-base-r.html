@@ -123,7 +123,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress incubator">
-    <div class="progress-bar incubator" role="progressbar" style="width: 42%" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">42%</div>
+    <div class="progress-bar incubator" role="progressbar" style="width: 41%" aria-valuenow="41" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">41%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -278,7 +278,7 @@
 <div class="accordion accordion-flush" id="accordionFlush8">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading8">
-        <a href="optimisation-data-frames.html">7. Data frames</a>
+        <a href="monopoly.html">7. Case study: Monopoly</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -287,7 +287,7 @@
 <div class="accordion accordion-flush" id="accordionFlush9">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading9">
-        <a href="optimisation-parallel.html">8. Parallel computing</a>
+        <a href="optimisation-data-frames.html">8. Data frames</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -296,7 +296,7 @@
 <div class="accordion accordion-flush" id="accordionFlush10">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading10">
-        <a href="software-engineering.html">9. Good software engineering practices</a>
+        <a href="optimisation-parallel.html">9. Parallel computing</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -305,7 +305,16 @@
 <div class="accordion accordion-flush" id="accordionFlush11">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading11">
-        <a href="next-steps.html">10. Next steps</a>
+        <a href="software-engineering.html">10. Good software engineering practices</a>
+    </div><!--/div.accordion-header-->
+
+  </div><!--/div.accordion-item-->
+</div><!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush12">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading12">
+        <a href="next-steps.html">11. Next steps</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -475,41 +484,9 @@ loop?</p>
 <code>for</code> itself is slow, but because loops have far more
 function calls than their vectorised alternatives, each with
 overhead.</p>
-<div id="exercise-loop-vs.-vector-10-mins" class="callout challenge">
-<div class="callout-square">
-<i class="callout-icon" data-feather="zap"></i>
-</div>
-<span class="callout-header">Challenge</span>
-<div id="exercise-loop-vs.-vector-10-mins" class="callout-inner">
-<h3 class="callout-title">Exercise: loop vs. vector (10 mins)</h3>
-<div class="callout-content">
-<p>Use <code>bench::mark()</code> to compare the performance of the
-vectorised <code>x &lt;- x + 1</code> vs. <code>for</code> loop version.
-Try varying the size of the input vector.</p>
-</div>
-</div>
-</div>
-<div id="accordionHint1" class="accordion challenge-accordion accordion-flush">
-<div class="accordion-item">
-<button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint1" aria-expanded="false" aria-controls="collapseHint1">
-  <h4 class="accordion-header" id="headingHint1"> Give me a hint </h4>
-</button>
-<div id="collapseHint1" class="accordion-collapse collapse" aria-labelledby="headingHint1" data-bs-parent="#accordionHint1">
-<div class="accordion-body">
-<p>Wrap each version in a function, to make calling
-<code>bench::mark()</code> cleaner (see the callout in the <a href="optimisation-base-r">microbenchmarking episode</a> for
-deatils).</p>
-</div>
-</div>
-</div>
-</div>
-<div id="accordionSolution1" class="accordion challenge-accordion accordion-flush">
-<div class="accordion-item">
-<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
-  <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
-</button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
-<div class="accordion-body">
+<p>Let’s benchmark to see the difference, wrapping each in a function so
+the the value of <code>x</code> in the global environment doesn’t
+change:</p>
 <div class="codewrapper sourceCode" id="cb4">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
@@ -537,13 +514,10 @@ deatils).</p>
 <pre class="output" tabindex="0"><code># A tibble: 2 × 6
   expression      min   median `itr/sec` mem_alloc `gc/sec`
   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;
-1 vect(x)      5.32µs   37.2µs    27558.    78.2KB    44.2
-2 loop(x)    544.87µs  564.9µs     1735.   101.5KB     4.12</code></pre>
+1 vect(x)      4.66µs   25.1µs    39742.    78.2KB    63.7
+2 loop(x)    298.85µs  320.2µs     3022.   101.5KB     6.31</code></pre>
 </div>
-</div>
-</div>
-</div>
-</div>
+<p>The vectorised version is about 200x faster.</p>
 </section><section><h2 class="section-heading" id="vectorised-code">Vectorised code<a class="anchor" aria-label="anchor" href="#vectorised-code"></a></h2>
 <hr class="half-width"><p>In the above section, <code>x &lt;- x + 1</code> is an example of a
 vectorised operation. <em>Vectorisation</em> is operating on vectors (or
@@ -592,43 +566,28 @@ than loops in R because they have less overhead</li>
 <pre class="output" tabindex="0"><code>a b
 3 6 </code></pre>
 </div>
-<div id="exercise-2-variance-10-mins" class="callout challenge">
+<div id="variance-10-mins" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
 </div>
 <span class="callout-header">Challenge</span>
-<div id="exercise-2-variance-10-mins" class="callout-inner">
-<h3 class="callout-title">Exercise 2: Variance (10 mins)</h3>
+<div id="variance-10-mins" class="callout-inner">
+<h3 class="callout-title">Variance (10 mins)</h3>
 <div class="callout-content">
 <p>Write a function, <code>variance</code> to compute the variance of a
 numeric vector, <code>x</code>, of length <code>n</code>, making use of
 R’s built in vectorisation.</p>
 <p><span class="math display">\[Var(x) = \frac{1}{n-1}\sum_{i=1}^n(x_i -
-\bar{x})^2\]</span> Microbenchmark your approach compared to the base R
-<code>var()</code> implementation, with
-<code>x &lt;- runif(10000)</code>. Why do you think the built-in version
-is faster?</p>
+\bar{x})^2\]</span></p>
 </div>
 </div>
 </div>
-<div id="accordionHint2" class="accordion challenge-accordion accordion-flush">
+<div id="accordionSolution1" class="accordion challenge-accordion accordion-flush">
 <div class="accordion-item">
-<button class="accordion-button hint-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHint2" aria-expanded="false" aria-controls="collapseHint2">
-  <h4 class="accordion-header" id="headingHint2"> Give me a hint </h4>
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
+  <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseHint2" class="accordion-collapse collapse" aria-labelledby="headingHint2" data-bs-parent="#accordionHint2">
-<div class="accordion-body">
-<p>Look at the source code for <code>var</code>.</p>
-</div>
-</div>
-</div>
-</div>
-<div id="accordionSolution2" class="accordion challenge-accordion accordion-flush">
-<div class="accordion-item">
-<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
-  <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
-</button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb12">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -650,8 +609,8 @@ is faster?</p>
 <pre class="output" tabindex="0"><code># A tibble: 2 × 6
   expression       min   median `itr/sec` mem_alloc `gc/sec`
   &lt;bch:expr&gt;  &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;
-1 variance(x)     79µs   85.3µs    10473.    78.2KB    17.5
-2 var(x)        72.9µs   78.9µs    12620.    15.3KB     2.02</code></pre>
+1 variance(x)     38µs   40.8µs    21020.    78.2KB     34.6
+2 var(x)        32.7µs   34.9µs    28248.    15.3KB      0  </code></pre>
 </div>
 <p><code>var()</code> performs the variance calculation in C.</p>
 </div>
