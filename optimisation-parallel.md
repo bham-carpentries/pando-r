@@ -111,7 +111,7 @@ toc()
 ```
 
 ``` output
-20.025 sec elapsed
+20.03 sec elapsed
 ```
 
 Instead, we can parallelise with `futurize()`:
@@ -182,7 +182,7 @@ toc()
 ```
 
 ``` output
-0.057 sec elapsed
+0.096 sec elapsed
 ```
 
 ``` r
@@ -198,8 +198,8 @@ the overall results might be invalid. To fix this, specify 'future.seed=TRUE'.
 This ensures that proper, parallel-safe random numbers are produced via a
 parallel RNG method. To disable this check, use 'future.seed = NULL', or set
 option 'future.rng.onMisuse' to "ignore". [future 'fz:base::sapply-1'
-(881b1beee261ff1848c0da54891065ff-1); on
-881b1beee261ff1848c0da54891065ff@8350c9634de6<12940>]
+(2a5aa64f007d40f5be6d6fd3fa8a476f-1); on
+2a5aa64f007d40f5be6d6fd3fa8a476f@564a88eee240<12954>]
 ```
 
 ``` r
@@ -207,7 +207,7 @@ toc()
 ```
 
 ``` output
-0.133 sec elapsed
+0.218 sec elapsed
 ```
 
 When `N` is 200, the two are equivalent (on a M5 MacBook Pro). When `N` is greater than that, the parallel version is faster. When `N` is less, the sequential version is faster - the overheads of setting up the parallelisation outweigh the benefits of multiple cores.

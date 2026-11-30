@@ -1,6 +1,6 @@
 ---
 title: 'Microbenchmarking with bench'
-teaching: 15
+teaching: 20
 exercises: 10
 ---
 
@@ -52,8 +52,8 @@ sqrt_bench
 # A tibble: 2 × 6
   expression      min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 sqrt(x)       4.6µs   6.93µs   140846.    7.86KB     14.1
-2 x^0.5        8.46µs   8.84µs   101683.    7.86KB     20.3
+1 sqrt(x)       8.3µs   11.6µs    83715.    7.86KB     8.37
+2 x^0.5          18µs   18.4µs    49125.    7.86KB     9.83
 ```
 
 By default, `bench::mark()` runs each expression enough times to take 0.5 seconds. It also checks that each run returns the same value. 
@@ -126,10 +126,10 @@ bm[order(bm$median), ]
 # A tibble: 4 × 6
   expression         min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr>    <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 sqrt(x)         4.61µs    4.7µs   200332.    7.86KB     80.2
-2 exp(log(x)/2)   6.97µs   7.48µs   131685.    7.86KB     39.5
-3 x^0.5           8.45µs   8.71µs   112571.    7.86KB     33.8
-4 x^(1/2)         8.54µs   8.85µs   111646.    7.86KB     33.5
+1 sqrt(x)         8.32µs   8.46µs   116294.    7.86KB     46.5
+2 exp(log(x)/2)  12.77µs  12.94µs    75383.    7.86KB     22.6
+3 x^0.5          17.99µs  18.18µs    53895.    7.86KB     16.2
+4 x^(1/2)        18.14µs  18.43µs    52346.    7.86KB     20.9
 ```
 ::::
 
@@ -141,9 +141,11 @@ Talking about why the rankings are as they are foreshadows some of the discussio
 :::::::::::::::::::::::::::::::::
 
 ::: callout
-If the code is more than a single expression, create function wrappers for each alternative (the functions can also take arguments):
+If the code is more than a single expression, you have a couple of options:
 
-```
+1. Create function wrappers for each alternative (the functions can also take arguments):
+
+```r
 fun1 <- function() {
   # some code
 }
@@ -154,6 +156,20 @@ fun2 <- function() {
 
 bench::mark(fun1(), fun2())
 ```
+
+2. Wrap the code in `{}` within the call to `bench::mark()` and give it a name, which shows in the `expression` column:
+
+```r
+bench::mark(
+  exp1 = {
+    # some code
+  },
+  exp2 = {
+    # some other code
+  }
+)
+```
+
 :::
 
 
@@ -168,7 +184,21 @@ When thinking about how our code scales to bigger, we need to consider what we m
 
 `bench::press()` compares a function over a grid of parameters.
 The parameters you want to set are given as named arguments and a grid of all possible combinations is automatically created. 
-The code to benchmark is then given by one unnamed expression
+The code to benchmark is then given by one unnamed expression.
+
+Consider, for example, the `gl()` function. `gl(n, k)` generates a factor by specifying the pattern of its levels, where `n` is the number of levels and `k` is the number of replications, e.g.
+
+
+``` r
+gl(2, 3)
+```
+
+``` output
+[1] 1 1 1 2 2 2
+Levels: 1 2
+```
+
+We can use `bench::press()` to compare its performance over different values of `n` and `k`:
 
 
 
@@ -187,41 +217,36 @@ bp
 # A tibble: 9 × 8
   expression     n     k      min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr> <dbl> <dbl> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 gl(n, k)      10   100   5.75µs   7.28µs   134193.   15.93KB     40.3
-2 gl(n, k)     100   100  38.96µs  40.62µs    24190.   81.36KB     78.8
-3 gl(n, k)    1000   100  396.7µs 402.41µs     2432.  809.06KB     46.3
-4 gl(n, k)      10    10   2.35µs   2.82µs   345401.      896B      0  
-5 gl(n, k)     100    10   8.24µs   9.17µs   107138.   11.05KB     32.2
-6 gl(n, k)    1000    10  90.03µs  96.96µs    10372.  105.94KB     25.3
-7 gl(n, k)      10     1   2.01µs    2.4µs   401242.        0B      0  
-8 gl(n, k)     100     1   5.07µs   5.97µs   163133.    4.02KB     16.3
-9 gl(n, k)    1000     1  60.25µs  63.85µs    15544.   35.62KB     12.5
+1 gl(n, k)      10   100  10.52µs  11.93µs    81990.    7.91KB    32.8 
+2 gl(n, k)     100   100  71.49µs  75.34µs    12121.   81.36KB    33.6 
+3 gl(n, k)    1000   100  704.6µs 748.15µs     1283.  809.06KB    24.2 
+4 gl(n, k)      10    10   4.43µs   4.97µs   195529.      896B     0   
+5 gl(n, k)     100    10  15.55µs  16.35µs    59154.   11.05KB    17.8 
+6 gl(n, k)    1000    10 157.38µs 161.91µs     5964.  105.94KB    14.9 
+7 gl(n, k)      10     1   3.76µs   4.18µs   231266.        0B     0   
+8 gl(n, k)     100     1   9.54µs  10.45µs    93063.    4.02KB     9.31
+9 gl(n, k)    1000     1  100.7µs 103.02µs     9462.   35.62KB     6.20
 ```
 
 ::::::: challenge
 ## Exercise 2 (5 mins)
 
-`gl(n, k)` generates a factor by specifying the pattern of its levels, where `n` is the number of levels and `k` is the number of replications, e.g.
+Looking at `bp` created above.
 
-
-``` r
-gl(2, 3)
-```
-
-``` output
-[1] 1 1 1 2 2 2
-Levels: 1 2
-```
-
-Looking at `bp` created above, increasing which of `n` or `k` has the biggest impact on the performance of `gl()`?
+1. For each fixed value of `n`, what is the effect of increasing `k`?
+2. For each fixed value of `k`, what is the effect of increasing `n`?
+3. Increasing which of `n` (number of levels) or `k` (number of replications) has the biggest impact on the performance of `gl()`?
 
 ::: hint
-You can rearrange the order of the rows (e.g. by `n` or `k` or `median`) to see patterns a different way.
-:::
+`plot(bp)` is useful for visualising all the benchmarks together.
 
+You can also rearrange the order of the rows (e.g. by `n` or `k` or `median`) to see patterns a different way.
+:::
 
 ::: solution
 Increasing `n` has the biggest impact. An order of magnitude increase in `n` for a fixed `k` leads to an order of magnitude increase in time.
+
+This is because the expensive part of `gl()` is creating the factor level labels, and that scales only in `n` (this involves converting integers to character strings). Increasing `k` creates copies of integers, and that is very cheap.
 :::
 :::::::
 

@@ -37,11 +37,20 @@ name. This is called **copy-on-modify**. You can watch it happen with
 x <- c(1, 2, 3)
 tracemem(x)
 y <- x          # no copy: two names, one object
-y[[3]] <- 4     # copy: changing y must not change x
+y[3] <- 4     # copy: changing y must not change x
 #> tracemem[0x55d5c8e0b2a8 -> 0x55d5c8e0b6f8]:
-y[[2]] <- 10    # no copy: y now has its own object, with one name
+y[2] <- 10    # no copy: y now has its own object, with one name
 untracemem(x)
 ```
+
+::: instructor
+
+- Remember to switch to R in an terminal for this demo! (In RStudio, `y[2] <- 10` *will* show a copy)
+- Use `c(1, 2, 3)` instead of `1:3` because the former as `numeric` whereas the latter are `integer`. 
+  - If `x <- 1:3`, `y <- x` and `y[3] <- 4`, this moves place in memory twice, to make a copy of `x` and to convert from integers to doubles, which require more space in memory. If setting `x <- 1:3`, later need `y[3] <- 4L` instead to avoid this.
+  - Going through these differences makes a nice teaching example, if time allows.
+  
+:::
 
 If only one name points to an object, R can usually **modify it in place** without copying -- that's what's happening in the last line.
 
@@ -190,11 +199,11 @@ disabled.
 
 ``` output
 # A tibble: 3 × 6
-  expression           min   median `itr/sec` mem_alloc `gc/sec`
-  <bch:expr>      <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 grow(n)           49.1ms   50.6ms      14.8     382MB    140. 
-2 pre_allocate(n)  170.4µs    172µs    5622.     99.1KB     10.0
-3 direct(n)        230.2ns  270.1ns 2624030.         0B      0  
+  expression           min   median  `itr/sec` mem_alloc `gc/sec`
+  <bch:expr>      <bch:tm> <bch:tm>      <dbl> <bch:byt>    <dbl>
+1 grow(n)           79.7ms   88.9ms       9.30     382MB    91.2 
+2 pre_allocate(n)  383.8µs  394.3µs    2482.      99.1KB     4.00
+3 direct(n)        401.1ns  441.1ns 1700901.          0B     0   
 ```
 
 Note the orders of magnitude difference in the results. `pre_allocate(10000)`
@@ -277,8 +286,8 @@ disabled.
 # A tibble: 2 × 6
   expression                          min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr>                     <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 run(n, efficient::move_square) 129.43ms 130.22ms      7.66    6.05MB     19.1
-2 run(n, move_square2)             7.64ms   8.82ms    112.    129.71KB     22.0
+1 run(n, efficient::move_square)  273.2ms  277.7ms      3.60    6.05MB     10.8
+2 run(n, move_square2)             14.2ms   15.2ms     61.4   129.71KB     11.9
 ```
 :::
 ::::::
