@@ -17,8 +17,6 @@ exercises: 25
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Introduction
-
 In the game of Monopoly, players roll two die to move round the board, which has 40 squares. 
 The squares on the board represent:
 
@@ -97,7 +95,7 @@ move_square2 <- function(current) {
 
 :::::: challenge
 ## Benchmarking (5 minutes)
-Copy this wrapper to run a specified move square function `n` times with different seeds:
+Copy this wrapper function to run a specified move square function `n` times with different seeds:
 
 ```{r}
 run <- function(n, fun){
@@ -110,7 +108,9 @@ run <- function(n, fun){
 }
 ```
 
-Benchmark running `move_square()` 1000 times compared to running `move_square2()` 1000 times.
+Benchmark running `move_square()` 1000 times compared to running `move_square2()` 1000 times. 
+
+Using the wrapper function, which sets the seeds, ensures that the outputs of `run()` are the same (for the same `n`) for `move_square` and `move_square2` (as required by default by `bench::mark`).
 
 :::::: solution
 
