@@ -183,7 +183,7 @@ bp
 ::::::: challenge
 ## Exercise 2 (5 mins)
 
-Looking at `bp` created above.
+Looking at `bp` created above:
 
 1. For each fixed value of `n`, what is the effect of increasing `k`?
 2. For each fixed value of `k`, what is the effect of increasing `n`?
