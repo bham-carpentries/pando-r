@@ -1,7 +1,7 @@
 ---
 title: 'Memory management'
 teaching: 15
-exercises: 30
+exercises: 10
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions
@@ -167,7 +167,7 @@ See their help pages to learn about all their arguments.
 :::
 
 :::::: challenge
-### Exercise 1: Growing vectors (10 minutes)
+### Growing vectors (10 minutes)
 Which of `grow()`, `pre_allocate()` and `direct()` do you expect to perform
 best and why? Which of the methods do you think will scale best as `n`
 increases? Which do you think will scale worst?
@@ -199,11 +199,11 @@ disabled.
 
 ``` output
 # A tibble: 3 × 6
-  expression           min   median  `itr/sec` mem_alloc `gc/sec`
-  <bch:expr>      <bch:tm> <bch:tm>      <dbl> <bch:byt>    <dbl>
-1 grow(n)           79.7ms   88.9ms       9.30     382MB    91.2 
-2 pre_allocate(n)  383.8µs  394.3µs    2482.      99.1KB     4.00
-3 direct(n)        401.1ns  441.1ns 1700901.          0B     0   
+  expression           min   median `itr/sec` mem_alloc `gc/sec`
+  <bch:expr>      <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
+1 grow(n)           65.5ms   67.6ms      10.8     382MB   104.  
+2 pre_allocate(n)  219.2µs    236µs    4065.     99.1KB     8.00
+3 direct(n)          248ns    271ns 2053878.         0B     0   
 ```
 
 Note the orders of magnitude difference in the results. `pre_allocate(10000)`
@@ -221,77 +221,6 @@ pretty much instantaneous.
 :::
 
 ::::::
-
-:::::: challenge
-
-### Exercise 2: Monopoly revisted (20 mins)
-
-In [profiling with profvis](episodes/profiling-profvis.md), there was a challenge to profile the `simulate_monopoly()` function from the **efficient** package. You should have identified that most of the time is spent in the function move_square(). 
-
-1. Use `View(move_square)` to view the source code. Copy the code to a new .R file and rename the function move_square2. Edit `move_square2()` to speed up the slow parts of the code, taking into account the optimisations discussed in this episode and the previous one on [base R optimisations](episodes/optimisation-base-r.Rmd).
-2. Create a wrapper to run a specified move square function n times with different seeds:
-
-``` r
-run <- function(n, fun){
-  x <- numeric(n)
-  for (i in seq_len(n)) {
-    set.seed(i)
-    x[i] <- fun(1)
-  }
-  x
-}
-```
-3. Run `bench::mark(run(n, move_square)`, `run(n, move_square2))` with `n = 1000` to test your changes.
-4. Finally, compare `profvis(run(n, move_square))` with `profvis(run(n, move_square2))`.
-
-::: hint
-- What is the simplest data structure that could be used to store the roles of the dice?
-- Are there faster built-in functions that could be used?
-- Consider the logical operations
-:::
-
-::: solution
-
-
-``` r
-move_square2 <- function(current) {
-  # data.frame -> matrix
-  # 1:6 instead of seq(1, 6)
-  rolls = matrix(sample(1:6, 6, replace = TRUE), ncol = 2)
-  Total = rowSums(rolls) # rowSums instead of apply			
-  IsDouble = rolls[,1] == rolls[,2]
-  # && instead of &
-  if(IsDouble[1] && IsDouble[2] && IsDouble[3]) { 
-    current = 11#Go To Jail
-  } else if(IsDouble[1] && IsDouble[2]) {
-    current = current + sum(Total[1:3])
-  } else if(IsDouble[1]) {
-    current = current + sum(Total[1:2])
-  } else {
-    current = current + Total[1]
-  }
-  current ## don't need return()
-}
-
-n <- 1000
-bench::mark(run(n, efficient::move_square), run(n, move_square2))
-```
-
-``` warning
-Warning: Some expressions had a GC in every iteration; so filtering is
-disabled.
-```
-
-``` output
-# A tibble: 2 × 6
-  expression                          min   median `itr/sec` mem_alloc `gc/sec`
-  <bch:expr>                     <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 run(n, efficient::move_square)  273.2ms  277.7ms      3.60    6.05MB     10.8
-2 run(n, move_square2)             14.2ms   15.2ms     61.4   129.71KB     11.9
-```
-:::
-::::::
-
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 

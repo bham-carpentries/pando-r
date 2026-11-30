@@ -1,7 +1,7 @@
 ---
 title: 'Base R optimisations'
 teaching: 30
-exercises: 20
+exercises: 10
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions 
@@ -58,15 +58,7 @@ How many function calls are there in the above `for` loop?
 
 `for` loops tend to be slow in R, not because `for` itself is slow, but because loops have far more function calls than their vectorised alternatives, each with overhead.
 
-:::::: challenge
-## Exercise: loop vs. vector (10 mins)
-Use `bench::mark()` to compare the performance of the vectorised `x <- x + 1` vs. `for` loop version. Try varying the size of the input vector. 
-
-::: hint
-Wrap each version in a function, to make calling `bench::mark()` cleaner (see the callout in the [microbenchmarking episode](episodes/optimisation-base-r) for deatils).
-:::
-
-::: solution
+Let's benchmark to see the difference, wrapping each in a function so the the value of `x` in the global environment doesn't change:
 
 
 ``` r
@@ -92,12 +84,11 @@ bench::mark(
 # A tibble: 2 × 6
   expression      min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 vect(x)      5.32µs   37.2µs    27558.    78.2KB    44.2 
-2 loop(x)    544.87µs  564.9µs     1735.   101.5KB     4.12
+1 vect(x)      4.66µs   25.1µs    39742.    78.2KB    63.7 
+2 loop(x)    298.85µs  320.2µs     3022.   101.5KB     6.31
 ```
 
-:::
-::::::
+The vectorised version is about 200x faster.
 
 ## Vectorised code
 
@@ -141,19 +132,13 @@ a b
 
 :::::: challenge
 
-## Exercise 2: Variance (10 mins)
+## Variance (10 mins)
 
 Write a function, `variance` to compute the variance of a numeric vector, `x`, of length `n`, making use of R's built in vectorisation.
 
 $$
 Var(x) = \frac{1}{n-1}\sum_{i=1}^n(x_i - \bar{x})^2
 $$
-Microbenchmark your approach compared to the base R `var()` implementation, with `x <- runif(10000)`. Why do you think the built-in version is faster?
-
-::: hint
-Look at the source code for `var`.
-:::
-
 
 ::: solution
 
@@ -173,8 +158,8 @@ bench::mark(
 # A tibble: 2 × 6
   expression       min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr>  <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 variance(x)     79µs   85.3µs    10473.    78.2KB    17.5 
-2 var(x)        72.9µs   78.9µs    12620.    15.3KB     2.02
+1 variance(x)     38µs   40.8µs    21020.    78.2KB     34.6
+2 var(x)        32.7µs   34.9µs    28248.    15.3KB      0  
 ```
 
 `var()` performs the variance calculation in C.
@@ -332,8 +317,8 @@ x
 ```
 
 ``` output
- [1] 41  2 20 21 34 23  9 14 45 33 26 49 16 18 12 24 17 27 43 42 29 32 39 15  6
-[26] 28 37 13  5 11 46 22 48  3 35 44  1 40  4  7 50 19 38  8 47 10 30 31 25 36
+ [1] 32  8 26 43 49 28 44  6 24 36  9 48 22 25 39 13 40 15 20 16 46 41 12 37 10
+[26]  1 33  3 17 38 19 50 21 23 34 30  4 31 42 11  2 47 35  5 18 27  7 14 29 45
 ```
 
 ``` r
@@ -350,8 +335,8 @@ sort(x, partial=1:10)
 ```
 
 ``` output
- [1]  1  2  3  4  5  6  7  8  9 10 26 30 16 18 12 24 17 27 19 14 29 32 23 15 31
-[26] 28 21 13 20 11 25 22 48 46 35 44 37 40 39 42 50 43 38 49 47 33 45 34 41 36
+ [1]  1  2  3  4  5  6  7  8  9 10 11 13 12 14 15 18 17 16 20 19 26 25 22 21 24
+[26] 23 33 31 35 27 28 30 29 32 34 50 38 37 42 41 46 47 40 39 48 36 44 49 43 45
 ```
 :::
 

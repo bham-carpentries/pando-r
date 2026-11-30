@@ -145,9 +145,9 @@ show_bench(b)
 # A tibble: 3 × 3
   expression   median mem_alloc
   <bch:expr> <bch:tm> <bch:byt>
-1 base       664.94µs    89.8MB
-2 dplyr        1.46ms    92.8MB
-3 data.table 331.19µs    85.8MB
+1 base         1.02ms    89.8MB
+2 dplyr         1.6ms    92.8MB
+3 data.table 200.42µs    85.8MB
 ```
 
 
@@ -212,12 +212,12 @@ show_bench(b)
 # A tibble: 6 × 3
   expression   median mem_alloc
   <bch:expr> <bch:tm> <bch:byt>
-1 df_bracket   9.53µs        0B
-2 tb_bracket  53.15µs     278KB
-3 dt_bracket    259µs     120KB
-4 df_dollar  822.12ns        0B
-5 tb_dollar    1.64µs        0B
-6 dt_dollar  911.07ns        0B
+1 df_bracket   6.42µs        0B
+2 tb_bracket  33.07µs     278KB
+3 dt_bracket 163.24µs     120KB
+4 df_dollar  591.97ns        0B
+5 tb_dollar    1.24µs        0B
+6 dt_dollar     573ns        0B
 ```
 
 The `[` methods for tibbles and data.tables do a lot of work on every call: checking arguments, handling column names, and (for `data.table`) parsing the `i`, `j` and `by` expressions. That overhead is negligible once, but adds up when repeated millions of times in a loop. Extracting the column with `$` first and then indexing a vector is fast for all three.
@@ -259,10 +259,10 @@ show_bench(b)
 # A tibble: 4 × 3
   expression     median mem_alloc
   <bch:expr>   <bch:tm> <bch:byt>
-1 data.frame   303.64ms    1.49GB
-2 tibble       290.35ms    1.49GB
-3 data.table     6.09ms   22.96MB
-4 plain_vector   3.23ms    7.65MB
+1 data.frame   256.26ms    1.49GB
+2 tibble       275.44ms    1.49GB
+3 data.table     5.34ms   22.96MB
+4 plain_vector  914.3µs    7.65MB
 ```
 
 ::::::::::::::::::::::::::::::::::::: callout
@@ -326,8 +326,8 @@ show_bench(b_df)
 # A tibble: 2 × 3
   expression   median mem_alloc
   <bch:expr> <bch:tm> <bch:byt>
-1 loop         28.1ms    36.6MB
-2 vec            20µs    39.1KB
+1 loop         20.9ms    36.6MB
+2 vec          18.7µs    39.1KB
 ```
 
 ``` r
@@ -338,8 +338,8 @@ show_bench(b_tb)
 # A tibble: 2 × 3
   expression   median mem_alloc
   <bch:expr> <bch:tm> <bch:byt>
-1 loop         64.2ms    36.5MB
-2 vec          50.8µs    39.1KB
+1 loop         42.4ms    36.5MB
+2 vec          36.4µs    39.1KB
 ```
 
 The vectorised versions are about 1000 times faster. `bench::mark()` also confirms that the two versions give identical results, because `check` is left at its default of `TRUE`. In `data.table` syntax, the equivalent is `dt[, high := value > 0.9]`.
@@ -370,9 +370,9 @@ show_bench(b)
 # A tibble: 3 × 3
   expression   median mem_alloc
   <bch:expr> <bch:tm> <bch:byt>
-1 read.csv      2.29s   130.9MB
-2 readr      721.15ms    35.3MB
-3 fread       145.8ms    25.9MB
+1 read.csv      2.06s   130.9MB
+2 readr      637.78ms    35.3MB
+3 fread       97.85ms    25.9MB
 ```
 
 `fread()` returns a `data.table`, but you can call `setDF()` on the result, or use `fread(..., data.table = FALSE)`, if you'd rather work with a `data.frame`. If you want a `tbl_df`, reading in the data with `fread` and converting to a tibble is still more efficient than using **readr**:

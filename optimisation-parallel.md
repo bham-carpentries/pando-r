@@ -111,7 +111,7 @@ toc()
 ```
 
 ``` output
-20.03 sec elapsed
+20.026 sec elapsed
 ```
 
 Instead, we can parallelise with `futurize()`:
@@ -120,30 +120,15 @@ Instead, we can parallelise with `futurize()`:
 
 
 ``` r
-plan(multisession, workers = 4) # only need 4 cores, as 4 items in the list
-```
+plan(multisession) 
 
-``` error
-Error in `checkNumberOfLocalWorkers()`:
-! Attempting to set up 4 localhost parallel workers with only 1 CPU cores available for this R process (per 'cgroups2.cpu.max'), which could result in a 400% load. The hard limit is set to 300%. Overusing the CPUs has negative impact on the current R process, but also on all other processes of yours and others running on the same machine. See help("parallelly.maxWorkers.localhost", package = "parallelly") for further explanations and how to override the hard limit that triggered this error. By the way, was parallel::detectCores() used, because the number of workers (4) equals detectCores()? If so, please use parallelly::availableCores() instead
-```
-
-``` r
 tic()
 ys <- lapply(xs, slow_sum) |> futurize()
-```
-
-``` error
-Error in `checkNumberOfLocalWorkers()`:
-! Attempting to set up 4 localhost parallel workers with only 1 CPU cores available for this R process (per 'cgroups2.cpu.max'), which could result in a 400% load. The hard limit is set to 300%. Overusing the CPUs has negative impact on the current R process, but also on all other processes of yours and others running on the same machine. See help("parallelly.maxWorkers.localhost", package = "parallelly") for further explanations and how to override the hard limit that triggered this error. By the way, was parallel::detectCores() used, because the number of workers (4) equals detectCores()? If so, please use parallelly::availableCores() instead
-```
-
-``` r
 toc()
 ```
 
 ``` output
-0.042 sec elapsed
+20.093 sec elapsed
 ```
 
 The four slow sums are calculated in about the same time as it takes to calculate one, since they are being calculated simultaneously on separate cores.
@@ -152,6 +137,15 @@ The four slow sums are calculated in about the same time as it takes to calculat
 Prior to **futurize**, there were a number of individual packages in the futureverse to support different map-reduce approaches. For example, the base R `apply()` family of functions could be parallelised with the **future.apply** package, and the **map** and variant functions from **purrr** could be parallelised with the **furrr** package.
 
 Now, **futurize** sits on top of all of these. It still calls the appropriate package under the hood, and determines which one it needs. However, you still need to manually install the appropriate package. See the [supported map-reduce packages](https://futurize.futureverse.org/#supported-map-reduce-packages) section of the **futurize** vignette for more details.
+:::
+
+::: caution
+If any of the code being parallelised generates any random numbers, then you must set a seed in a parallel-safe way to ensure statistically sound results. The way to do this is `futurize(seed = 1)` (or with any other fixed value for `seed`). This way, the seed is parallel-safe *and* your results are reproducible.
+
+(You can also use `futurize(seed = TRUE)`, which is parallel-safe **but not** reproducible.)
+
+If you do not set the `seed` argument, you will get a warning with a suggested fix. However, the suggested fix is what works in the package that **futurize** is calling, e.g. **future.apply**, and does *not* work for **futurize** itself.
+
 :::
 
 :::::: challenge
@@ -173,44 +167,19 @@ Use **tictoc** to compare the run-times. Roughly how large does N have to be for
 
 ::: solution
 
-
-``` r
+```r
 N <- 200 # experiment with changing this
 tic()
 nrolls <- sapply(seq_len(N), snakes_ladders)
 toc()
-```
 
-``` output
-0.096 sec elapsed
-```
-
-``` r
 tic()
-nrolls <- sapply(seq_len(N), snakes_ladders) |> futurize(future.seed = TRUE)
-```
-
-``` warning
-Warning: UNRELIABLE VALUE: One of the 'future.apply' iterations
-('fz:base::sapply-1') unexpectedly generated random numbers without declaring
-so. There is a risk that those random numbers are not statistically sound and
-the overall results might be invalid. To fix this, specify 'future.seed=TRUE'.
-This ensures that proper, parallel-safe random numbers are produced via a
-parallel RNG method. To disable this check, use 'future.seed = NULL', or set
-option 'future.rng.onMisuse' to "ignore". [future 'fz:base::sapply-1'
-(2a5aa64f007d40f5be6d6fd3fa8a476f-1); on
-2a5aa64f007d40f5be6d6fd3fa8a476f@564a88eee240<12954>]
-```
-
-``` r
+nrolls <- sapply(seq_len(N), snakes_ladders) |> 
+   futurize(seed = TRUE)
 toc()
 ```
 
-``` output
-0.218 sec elapsed
-```
-
-When `N` is 200, the two are equivalent (on a M5 MacBook Pro). When `N` is greater than that, the parallel version is faster. When `N` is less, the sequential version is faster - the overheads of setting up the parallelisation outweigh the benefits of multiple cores.
+The solution will depend on your computer. On a M5 MacBook Pro, when `N` is 200, the two are equivalent. When `N` is greater than that, the parallel version is faster. When `N` is less, the sequential version is faster - the overheads of setting up the parallelisation outweigh the benefits of multiple cores.
 
 :::
 

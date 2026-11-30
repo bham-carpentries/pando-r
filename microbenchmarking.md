@@ -52,8 +52,8 @@ sqrt_bench
 # A tibble: 2 × 6
   expression      min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 sqrt(x)       8.3µs   11.6µs    83715.    7.86KB     8.37
-2 x^0.5          18µs   18.4µs    49125.    7.86KB     9.83
+1 sqrt(x)      7.79µs   10.4µs    95213.    7.86KB     9.52
+2 x^0.5       12.93µs   13.4µs    68786.    7.86KB    13.8 
 ```
 
 By default, `bench::mark()` runs each expression enough times to take 0.5 seconds. It also checks that each run returns the same value. 
@@ -126,10 +126,10 @@ bm[order(bm$median), ]
 # A tibble: 4 × 6
   expression         min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr>    <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 sqrt(x)         8.32µs   8.46µs   116294.    7.86KB     46.5
-2 exp(log(x)/2)  12.77µs  12.94µs    75383.    7.86KB     22.6
-3 x^0.5          17.99µs  18.18µs    53895.    7.86KB     16.2
-4 x^(1/2)        18.14µs  18.43µs    52346.    7.86KB     20.9
+1 sqrt(x)         7.75µs   7.88µs   118698.    7.86KB     47.5
+2 exp(log(x)/2)  10.15µs  10.52µs    93385.    7.86KB     28.0
+3 x^0.5          12.91µs  13.05µs    75387.    7.86KB     30.2
+4 x^(1/2)        13.01µs  13.22µs    73692.    7.86KB     29.5
 ```
 ::::
 
@@ -217,21 +217,21 @@ bp
 # A tibble: 9 × 8
   expression     n     k      min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr> <dbl> <dbl> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 gl(n, k)      10   100  10.52µs  11.93µs    81990.    7.91KB    32.8 
-2 gl(n, k)     100   100  71.49µs  75.34µs    12121.   81.36KB    33.6 
-3 gl(n, k)    1000   100  704.6µs 748.15µs     1283.  809.06KB    24.2 
-4 gl(n, k)      10    10   4.43µs   4.97µs   195529.      896B     0   
-5 gl(n, k)     100    10  15.55µs  16.35µs    59154.   11.05KB    17.8 
-6 gl(n, k)    1000    10 157.38µs 161.91µs     5964.  105.94KB    14.9 
-7 gl(n, k)      10     1   3.76µs   4.18µs   231266.        0B     0   
-8 gl(n, k)     100     1   9.54µs  10.45µs    93063.    4.02KB     9.31
-9 gl(n, k)    1000     1  100.7µs 103.02µs     9462.   35.62KB     6.20
+1 gl(n, k)      10   100   7.78µs   8.91µs   106877.    7.91KB     42.8
+2 gl(n, k)     100   100  56.37µs  58.81µs    16016.   81.36KB     44.9
+3 gl(n, k)    1000   100 596.33µs 642.87µs     1524.  809.06KB     28.1
+4 gl(n, k)      10    10   3.05µs   3.54µs   266352.      896B      0  
+5 gl(n, k)     100    10  11.77µs  12.87µs    73620.   11.05KB     22.1
+6 gl(n, k)    1000    10 122.28µs 127.57µs     7592.  105.94KB     16.9
+7 gl(n, k)      10     1    2.5µs   2.95µs   315746.        0B      0  
+8 gl(n, k)     100     1   6.98µs   7.62µs   125473.    4.02KB     12.5
+9 gl(n, k)    1000     1  76.91µs  81.18µs    11913.   35.62KB     12.2
 ```
 
 ::::::: challenge
 ## Exercise 2 (5 mins)
 
-Looking at `bp` created above.
+Looking at `bp` created above:
 
 1. For each fixed value of `n`, what is the effect of increasing `k`?
 2. For each fixed value of `k`, what is the effect of increasing `n`?
