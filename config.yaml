@@ -72,6 +72,7 @@ episodes:
 - optimisation-introduction.Rmd
 - optimisation-base-r.Rmd
 - memory-management.Rmd
+- monopoly.Rmd
 - optimisation-data-frames.Rmd
 - optimisation-parallel.Rmd
 - software-engineering.md

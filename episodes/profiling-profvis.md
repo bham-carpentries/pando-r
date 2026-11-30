@@ -1,7 +1,7 @@
 ---
 title: 'Profiling with profvis'
 teaching: 30
-exercises: 20
+exercises: 15
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions 
@@ -60,7 +60,7 @@ If we profile the execution of `top_level`, after 0.1 secs, we'd record the call
 
 ::::::::::::::::::::::::::::::::::::: challenge 
 
-## Exercise 1: call stack (5 minutes)
+## Call stack (5 minutes)
 
 Continuing the example above, write down the call stack from calling `top_level()` after 0.3 secs and after 0.4 seconds.
 
@@ -159,32 +159,8 @@ Each call to `c()` causes a new copy of x to be created.
 Memory profiling can help to identify short-lived objects that might be avoided by changes to the code. 
 We will see how to avoid this in the episode on [memory management](episodes/memory-management.Rmd).
 
-::::::::::::::::::::::::::::::::::::: challenge 
-
-## Exercise 2: Monopoly (5 minutes)
-
-In the game of Monopoly, players roll two die to move round the board. 
-Players buy assets on which they can charge rent or taxes and aim to make the most money.
-The squares on the board represent:
-
-- Properties, train stations or utility companies to buy.
-- Events that trigger an action, e.g., paying a tax or going to jail
-The **efficient** package contains the `simulate_monopoly()` function to simulate game play; we’ll use this to practice profiling.
-
-See the [setup](learners/setup.md) for instructions on installing **efficient**.
-
-Use `profvis()` to profile `simulate_monopoly(10000)`. 
-
-Explore the output. Which parts of the code are slow?
-
-:::::::::::::::::::::::: solution 
-
-Most time is spent in `move_square()` and, within that, in `data.frame()`, `apply()` and `seq()`. 
-
-
-:::::::::::::::::::::::::::::::::
-
-## Exercise 3: Travelling salesperson (10 minutes)
+:::::: challenge
+## Travelling salesperson (10 minutes)
 
 Download <a href="files/travelling-salesperson.R" download>the travelling salesperson R script</a>. 
 
