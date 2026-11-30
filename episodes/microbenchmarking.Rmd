@@ -144,6 +144,13 @@ bench::mark(
 )
 ```
 
+Putting in a function is usually preferable: 
+
+- avoids overwriting objects in global workspace
+- easier to verify same object returned in one iteration before running benchmark
+- automatically have clear expression to use in result table
+
+
 :::
 
 
