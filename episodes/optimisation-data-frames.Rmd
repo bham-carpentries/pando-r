@@ -38,22 +38,6 @@ Most data analysis in R works with rectangular data: rows of observations and co
 - `tbl_df` (pronounced *tibble diff*) comes from the [**tibble**](https://tibble.tidyverse.org) package and is the table structure of the [tidyverse](https://tidyverse.org) (which includes **dplyr**, **readr** and **tidyr**).
 - `data.table` comes from the [data.table](https://r-datatable.com) package, which is designed for speed and low memory use on large data.
 
-`data.frame`, `tbl_df`, and `data.table` have much in common. All three are **lists of columns**, where each column is an ordinary R vector of the same length. Both `tibble` and `data.table` are built *on top of* `data.frame`, i.e. they all inherit the class `data.frame`. This means that almost any function that accepts a `data.frame` will also accept a `tibble` or a `data.table`. 
-
-```{r class-hierarchy}
-df <- data.frame(x = 1:3, y = c("a", "b", "c"))
-tb <- as_tibble(df)
-dt <- as.data.table(df)
-
-class(df)
-class(tb)
-class(dt)
-```
-
-There are, however, notable differences between them. For example, tibbles are data.frames that are lazy and surly: they do less (i.e. they don’t change variable names or types, and don’t do partial matching) and complain more (e.g. when a variable does not exist). Tibbles also have an enhanced print() method which makes them easier to use with large datasets containing complex objects.
-
-What is most relevant for this lesson, though, is the differences is **how operations on them are implemented**. 
-
 Let's create some example data to work with: one million rows of measurements from 100,000 sites, each belonging to one of 26 groups.
 
 ```{r example-data, cache=TRUE}
@@ -72,14 +56,18 @@ tb <- as_tibble(df)
 dt <- as.data.table(df)
 ```
 
+`data.frame`, `tbl_df`, and `data.table` have much in common. All three are **lists of columns**, where each column is an ordinary R vector of the same length. Both `tibble` and `data.table` are built *on top of* `data.frame`, i.e. they all inherit the class `data.frame`. This means that almost any function that accepts a `data.frame` will also accept a `tibble` or a `data.table`. 
 
-::::::::::::::::::::::::::::::::::::: instructor
+```{r}
+class(df)
+class(tb)
+class(dt)
+```
 
-Building this episode takes around a minute, mostly for the deliberately slow examples. If you live-code it, reduce `n` to `1e5` so learners aren't kept waiting. The ratios between approaches stay much the same.
+There are, however, notable differences between them. For example, tibbles are data.frames that are lazy and surly: they do less (i.e. they don’t change variable names or types, and don’t do partial matching) and complain more (e.g. when a variable does not exist). Tibbles also have an enhanced print() method which makes them easier to use with large datasets containing complex objects.
 
-Timings will differ between your machine and learners' machines. That is fine, and worth pointing out: the *relative* differences are what matter.
+What is most relevant for this lesson, though, is the differences is **how operations on them are implemented**. 
 
-::::::::::::::::::::::::::::::::::::::::::::::::
 
 ## How much memory does a table use?
 
