@@ -101,7 +101,7 @@ library(future.apply) # to get into lesson dependencies
 ```
 
 ```{r, cache=TRUE}
-plan(multisession, workers = 4) # only need 4 cores, as 4 items in the list
+plan(multisession) 
 
 tic()
 ys <- lapply(xs, slow_sum) |> futurize()
@@ -114,6 +114,13 @@ The four slow sums are calculated in about the same time as it takes to calculat
 Prior to **futurize**, there were a number of individual packages in the futureverse to support different map-reduce approaches. For example, the base R `apply()` family of functions could be parallelised with the **future.apply** package, and the **map** and variant functions from **purrr** could be parallelised with the **furrr** package.
 
 Now, **futurize** sits on top of all of these. It still calls the appropriate package under the hood, and determines which one it needs. However, you still need to manually install the appropriate package. See the [supported map-reduce packages](https://futurize.futureverse.org/#supported-map-reduce-packages) section of the **futurize** vignette for more details.
+:::
+
+::: caution
+If any of the code being parallelised uses random numbers, then you must set a seed in a parallel-safe way to ensure statistically sound results. The way to do this is `futurize(seed = TRUE)`.
+
+If you do not do this you may get a warning with a suggested fix. However, the suggested fix is what works in the package that **futurize** is calling, e.g. **future.apply**, and does *not* work for **futurize** itself.
+
 :::
 
 :::::: challenge
@@ -134,18 +141,19 @@ Use **tictoc** to compare the run-times. Roughly how large does N have to be for
 
 ::: solution
 
-```{r, warnings=FALSE}
+```r
 N <- 200 # experiment with changing this
 tic()
 nrolls <- sapply(seq_len(N), snakes_ladders)
 toc()
 
 tic()
-nrolls <- sapply(seq_len(N), snakes_ladders) |> futurize(future.seed = TRUE)
+nrolls <- sapply(seq_len(N), snakes_ladders) |> 
+   futurize(seed = TRUE)
 toc()
 ```
 
-When `N` is 200, the two are equivalent (on a M5 MacBook Pro). When `N` is greater than that, the parallel version is faster. When `N` is less, the sequential version is faster - the overheads of setting up the parallelisation outweigh the benefits of multiple cores.
+The solution will depend on your computer. On a M5 MacBook Pro, when `N` is 200, the two are equivalent. When `N` is greater than that, the parallel version is faster. When `N` is less, the sequential version is faster - the overheads of setting up the parallelisation outweigh the benefits of multiple cores.
 
 :::
 
