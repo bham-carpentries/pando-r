@@ -199,11 +199,11 @@ disabled.
 
 ``` output
 # A tibble: 3 × 6
-  expression           min   median `itr/sec` mem_alloc `gc/sec`
-  <bch:expr>      <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 grow(n)           56.6ms   59.6ms      12.0     382MB    116. 
-2 pre_allocate(n)  175.5µs  180.5µs    5336.     99.1KB     10.0
-3 direct(n)          240ns  260.1ns 2705217.         0B      0  
+  expression           min   median  `itr/sec` mem_alloc `gc/sec`
+  <bch:expr>      <bch:tm> <bch:tm>      <dbl> <bch:byt>    <dbl>
+1 grow(n)           78.8ms   89.7ms       8.85     382MB    86.7 
+2 pre_allocate(n)  384.8µs    390µs    2489.      99.1KB     4.00
+3 direct(n)          400ns    431ns 1732596.          0B     0   
 ```
 
 Note the orders of magnitude difference in the results. `pre_allocate(10000)`
