@@ -533,12 +533,11 @@ table.</li>
 structure. Extract the column as a vector or, better, use vectorised
 operations.</li>
 <li>For grouping, joining, sorting and reading large files,
-<code>data.table</code> is usually fastest and <code>dplyr</code> is
-usually faster than base R. The gap grows with data size and number of
-groups.</li>
+<code>data.table</code> is usually fastest. The gap grows with data size
+and number of groups.</li>
 <li>When benchmarking across structures, check results separately,
-beware of by-reference changes and caching, and remember that
-<code>mem_alloc</code> misses memory allocated in C.</li>
+beware of by-reference changes, and benchmark on data of a realistic
+size and shape.</li>
 <li>Profile first, then choose: for small data, readability matters more
 than the choice of structure.</li>
 </ul></section><section id="optimisation-parallel"><h2 class="section-heading"><a href="optimisation-parallel.html">Parallel computing</a></h2>
@@ -615,8 +614,8 @@ in R (either C++ with Rcpp or Rust with rextendr)</li>
   "url": "https://bham-carpentries.github.io/pando-r/instructor/key-points.html",
   "identifier": "https://bham-carpentries.github.io/pando-r/instructor/key-points.html",
   "dateCreated": "2026-10-05",
-  "dateModified": "2026-11-30",
-  "datePublished": "2026-11-30"
+  "dateModified": "2026-12-01",
+  "datePublished": "2026-12-01"
 }
 
   </script><script>
