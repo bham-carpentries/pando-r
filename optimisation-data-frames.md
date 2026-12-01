@@ -124,9 +124,9 @@ show_bench(b)
 # A tibble: 3 × 3
   expression   median mem_alloc
   <bch:expr> <bch:tm> <bch:byt>
-1 base         3.32ms    7.63MB
-2 dplyr        1.58ms    10.7MB
-3 data.table 306.74µs    3.72MB
+1 base        574.3µs    7.63MB
+2 dplyr        1.35ms    9.21MB
+3 data.table 305.79µs    1.92MB
 ```
 
 The base version is wrapped in `{ d <- df; ...; d }` so that, like the `dplyr` version, it makes a modified copy and leaves `df` unchanged. To keep the updated the values in `tb`, we would have needed to reassign: `tb <- mutate(tb, value = replace(value, idx, 0))`.
@@ -213,9 +213,9 @@ show_bench(b)
 # A tibble: 3 × 3
   expression   median mem_alloc
   <bch:expr> <bch:tm> <bch:byt>
-1 base          2.47s   130.9MB
-2 readr      779.55ms    35.3MB
-3 fread       111.5ms    25.9MB
+1 base          2.08s   130.9MB
+2 readr      766.61ms    34.5MB
+3 fread      108.62ms    25.6MB
 ```
 
 `fread()` returns a `data.table`, but you can use `fread(..., data.table = FALSE)` if you'd rather have a `data.frame`, or convert the result with `as_tibble()`. This is still faster than using **readr**.
@@ -269,9 +269,9 @@ show_bench(b)
 # A tibble: 3 × 3
   expression   median mem_alloc
   <bch:expr> <bch:tm> <bch:byt>
-1 base         55.1ms    38.5MB
-2 dplyr        27.4ms    37.8MB
-3 data.table     42ms    27.5MB
+1 base         49.9ms    38.5MB
+2 dplyr        25.8ms    36.7MB
+3 data.table   21.4ms    27.5MB
 ```
 
 2. `tapply()` sorts the groups alphabetically, but `data.table` and `dplyr` keeps them in the order they first appear in the data. Sort before comparing:
@@ -311,9 +311,9 @@ show_bench(b)
 # A tibble: 3 × 3
   expression   median mem_alloc
   <bch:expr> <bch:tm> <bch:byt>
-1 base        620.7ms    41.6MB
-2 dplyr       921.2ms    24.3MB
-3 data.table   31.7ms    30.6MB
+1 base          606ms    41.6MB
+2 dplyr         890ms    24.3MB
+3 data.table     50ms    30.6MB
 ```
 
 The gap between structures grows with the number of groups, so a benchmark on a few groups can be misleading if your real data has many.

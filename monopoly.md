@@ -134,8 +134,8 @@ disabled.
 # A tibble: 2 × 6
   expression                          min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr>                     <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 run(n, efficient::move_square)  305.4ms  312.8ms      3.20    6.24MB     24.0
-2 run(n, move_square2)             14.5ms   18.3ms     56.9   150.14KB     33.4
+1 run(n, efficient::move_square)    283ms    283ms      3.53    5.62MB     21.2
+2 run(n, move_square2)               14ms   14.9ms     63.6   150.14KB     29.8
 ```
 
 :::::::
