@@ -170,8 +170,8 @@ Download <a href="files/travelling-salesperson.R" download>the travelling salesp
 > The provided implementation uses a naive brute-force approach.
 
 Profile the code with `profvis(travelling_salesperson(n_cities))`. The value of `n_cities` should be a positive integer.
-This algorithm has poor scaling so larger numbers take significantly longer to run.
 
+This algorithm has poor scaling so larger numbers take significantly longer to run. Values of `n_cities` that are too small will generate an error if they run too quickly for the profiler to take a sample.
 
 - In which function call(s) are are majority of the execution time being spent?
 - Which parts of the code are memory intensive?

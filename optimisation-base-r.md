@@ -84,8 +84,8 @@ bench::mark(
 # A tibble: 2 × 6
   expression      min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 vect(x)      4.66µs   25.1µs    39742.    78.2KB    63.7 
-2 loop(x)    298.85µs  320.2µs     3022.   101.5KB     6.31
+1 vect(x)      3.92µs   26.4µs    37960.    78.2KB    60.8 
+2 loop(x)    280.19µs  288.7µs     3402.   101.5KB     6.23
 ```
 
 The vectorised version is about 200x faster.
@@ -158,8 +158,8 @@ bench::mark(
 # A tibble: 2 × 6
   expression       min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr>  <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 variance(x)     38µs   40.8µs    21020.    78.2KB     34.6
-2 var(x)        32.7µs   34.9µs    28248.    15.3KB      0  
+1 variance(x)   49.2µs   51.6µs    16985.    78.2KB     27.0
+2 var(x)          47µs   48.6µs    20182.    15.3KB      0  
 ```
 
 `var()` performs the variance calculation in C.
@@ -317,8 +317,8 @@ x
 ```
 
 ``` output
- [1] 32  8 26 43 49 28 44  6 24 36  9 48 22 25 39 13 40 15 20 16 46 41 12 37 10
-[26]  1 33  3 17 38 19 50 21 23 34 30  4 31 42 11  2 47 35  5 18 27  7 14 29 45
+ [1] 36 46 28 40 34 33 41 37 23  5 45 29 20 27 43 32 16 13 38  3 50 44  6 47 39
+[26] 17 31 19 11  7 48 24  9  2  8 14 26 21 18 25 22 49 10 35 42 12  1 15  4 30
 ```
 
 ``` r
@@ -335,8 +335,8 @@ sort(x, partial=1:10)
 ```
 
 ``` output
- [1]  1  2  3  4  5  6  7  8  9 10 11 13 12 14 15 18 17 16 20 19 26 25 22 21 24
-[26] 23 33 31 35 27 28 30 29 32 34 50 38 37 42 41 46 47 40 39 48 36 44 49 43 45
+ [1]  1  2  3  4  5  6  7  8  9 10 11 29 20 27 22 32 16 13 25 18 21 26 12 14 23
+[26] 17 31 19 15 30 28 24 33 48 39 47 44 50 40 38 43 49 45 35 42 34 46 37 36 41
 ```
 :::
 

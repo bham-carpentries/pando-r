@@ -52,8 +52,8 @@ sqrt_bench
 # A tibble: 2 × 6
   expression      min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 sqrt(x)      7.79µs   10.4µs    95213.    7.86KB     9.52
-2 x^0.5       12.93µs   13.4µs    68786.    7.86KB    13.8 
+1 sqrt(x)      4.87µs   7.32µs   131374.    7.86KB     13.1
+2 x^0.5        8.84µs    9.2µs    97569.    7.86KB     19.5
 ```
 
 By default, `bench::mark()` runs each expression enough times to take 0.5 seconds. It also checks that each run returns the same value. 
@@ -126,10 +126,10 @@ bm[order(bm$median), ]
 # A tibble: 4 × 6
   expression         min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr>    <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 sqrt(x)         7.75µs   7.88µs   118698.    7.86KB     47.5
-2 exp(log(x)/2)  10.15µs  10.52µs    93385.    7.86KB     28.0
-3 x^0.5          12.91µs  13.05µs    75387.    7.86KB     30.2
-4 x^(1/2)        13.01µs  13.22µs    73692.    7.86KB     29.5
+1 sqrt(x)         4.75µs    4.9µs   193052.    7.86KB     77.3
+2 exp(log(x)/2)   7.12µs    7.9µs   122788.    7.86KB     36.8
+3 x^0.5           8.76µs   9.05µs   108247.    7.86KB     43.3
+4 x^(1/2)         8.94µs   9.15µs   107632.    7.86KB     21.5
 ```
 ::::
 
@@ -169,6 +169,13 @@ bench::mark(
   }
 )
 ```
+
+Putting in a function is usually preferable: 
+
+- avoids overwriting objects in global workspace
+- easier to verify same object returned in one iteration before running benchmark
+- automatically have clear expression to use in result table
+
 
 :::
 
@@ -217,15 +224,15 @@ bp
 # A tibble: 9 × 8
   expression     n     k      min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr> <dbl> <dbl> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 gl(n, k)      10   100   7.78µs   8.91µs   106877.    7.91KB     42.8
-2 gl(n, k)     100   100  56.37µs  58.81µs    16016.   81.36KB     44.9
-3 gl(n, k)    1000   100 596.33µs 642.87µs     1524.  809.06KB     28.1
-4 gl(n, k)      10    10   3.05µs   3.54µs   266352.      896B      0  
-5 gl(n, k)     100    10  11.77µs  12.87µs    73620.   11.05KB     22.1
-6 gl(n, k)    1000    10 122.28µs 127.57µs     7592.  105.94KB     16.9
-7 gl(n, k)      10     1    2.5µs   2.95µs   315746.        0B      0  
-8 gl(n, k)     100     1   6.98µs   7.62µs   125473.    4.02KB     12.5
-9 gl(n, k)    1000     1  76.91µs  81.18µs    11913.   35.62KB     12.2
+1 gl(n, k)      10   100   5.94µs   6.55µs   144317.    7.91KB     43.3
+2 gl(n, k)     100   100  40.95µs  43.02µs    22912.   81.36KB     58.3
+3 gl(n, k)    1000   100 415.17µs 429.61µs     2279.  809.06KB     64.7
+4 gl(n, k)      10    10   2.52µs   3.04µs   318040.      896B     31.8
+5 gl(n, k)     100    10   9.17µs  10.21µs    94963.   11.05KB     38.0
+6 gl(n, k)    1000    10   92.8µs  97.59µs    10139.  105.94KB     35.4
+7 gl(n, k)      10     1   2.13µs   2.65µs   368298.        0B      0  
+8 gl(n, k)     100     1   5.72µs   6.51µs   147633.    4.02KB     14.8
+9 gl(n, k)    1000     1  61.08µs   63.1µs    15415.   35.62KB     17.5
 ```
 
 ::::::: challenge
