@@ -111,7 +111,7 @@ toc()
 ```
 
 ``` output
-20.027 sec elapsed
+20.025 sec elapsed
 ```
 
 Instead, we can parallelise with `futurize()`:
