@@ -514,8 +514,8 @@ change:</p>
 <pre class="output" tabindex="0"><code># A tibble: 2 × 6
   expression      min   median `itr/sec` mem_alloc `gc/sec`
   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;
-1 vect(x)      5.91µs   30.7µs    32207.    78.2KB    51.6
-2 loop(x)    475.76µs  513.7µs     1946.   101.5KB     4.11</code></pre>
+1 vect(x)      5.87µs   30.6µs    31579.    78.2KB    50.6
+2 loop(x)    477.89µs  517.7µs     1935.   101.5KB     2.06</code></pre>
 </div>
 <p>The vectorised version is about 200x faster.</p>
 </section><section><h2 class="section-heading" id="vectorised-code">Vectorised code<a class="anchor" aria-label="anchor" href="#vectorised-code"></a></h2>
@@ -587,7 +587,7 @@ R’s built in vectorisation.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <div class="codewrapper sourceCode" id="cb12">
 <h3 class="code-label">R<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -609,8 +609,8 @@ R’s built in vectorisation.</p>
 <pre class="output" tabindex="0"><code># A tibble: 2 × 6
   expression       min   median `itr/sec` mem_alloc `gc/sec`
   &lt;bch:expr&gt;  &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;
-1 variance(x)   65.3µs     80µs    11307.    78.2KB    17.6
-2 var(x)        61.2µs   64.4µs    15323.    15.3KB     4.05</code></pre>
+1 variance(x)   66.2µs   71.2µs    12461.    78.2KB    19.8
+2 var(x)        61.4µs   64.2µs    15399.    15.3KB     2.01</code></pre>
 </div>
 <p><code>var()</code> performs the variance calculation in C.</p>
 </div>

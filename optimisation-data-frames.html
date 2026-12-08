@@ -582,9 +582,9 @@ Compare the memory allocated to set 10 values to zero:</p>
 <pre class="output" tabindex="0"><code># A tibble: 3 × 3
   expression   median mem_alloc
   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:byt&gt;
-1 base       530.55µs    7.63MB
-2 dplyr        1.38ms    9.21MB
-3 data.table 209.39µs    1.92MB</code></pre>
+1 base       389.64µs    7.63MB
+2 dplyr        1.01ms    9.21MB
+3 data.table 211.91µs    1.92MB</code></pre>
 </div>
 <p>The base version is wrapped in <code>{ d &lt;- df; ...; d }</code> so
 that, like the <code>dplyr</code> version, it makes a modified copy and
@@ -708,9 +708,9 @@ than either.</p>
 <pre class="output" tabindex="0"><code># A tibble: 3 × 3
   expression   median mem_alloc
   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:byt&gt;
-1 base          2.67s   130.9MB
-2 readr      626.39ms    34.5MB
-3 fread      111.67ms    25.6MB</code></pre>
+1 base          2.46s   130.9MB
+2 readr      581.49ms    34.5MB
+3 fread      139.19ms    25.6MB</code></pre>
 </div>
 <p><code>fread()</code> returns a <code>data.table</code>, but you can
 use <code>fread(..., data.table = FALSE)</code> if you’d rather have a
@@ -791,9 +791,9 @@ fails.</li>
 <pre class="output" tabindex="0"><code># A tibble: 3 × 3
   expression   median mem_alloc
   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:byt&gt;
-1 base         39.1ms    38.5MB
-2 dplyr        22.9ms    36.7MB
-3 data.table   10.9ms    27.5MB</code></pre>
+1 base         42.9ms    38.5MB
+2 dplyr        22.1ms    36.7MB
+3 data.table   11.5ms    27.5MB</code></pre>
 </div>
 <ol start="2" style="list-style-type: decimal"><li>
 <code>tapply()</code> sorts the groups alphabetically, but
@@ -842,9 +842,9 @@ they first appear in the data. Sort before comparing:</li>
 <pre class="output" tabindex="0"><code># A tibble: 3 × 3
   expression   median mem_alloc
   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:byt&gt;
-1 base        612.1ms    41.6MB
-2 dplyr       731.3ms    24.3MB
-3 data.table   40.8ms    30.6MB</code></pre>
+1 base        589.4ms    41.6MB
+2 dplyr         910ms    24.3MB
+3 data.table   35.1ms    30.6MB</code></pre>
 </div>
 <p>The gap between structures grows with the number of groups, so a
 benchmark on a few groups can be misleading if your real data has
