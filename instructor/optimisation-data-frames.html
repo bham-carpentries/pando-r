@@ -393,7 +393,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Data frames</h1>
-        <p>Last updated on 2026-12-01 |
+        <p>Last updated on 2026-12-08 |
 
         <a href="https://github.com/bham-carpentries/pando-r/edit/main/episodes/optimisation-data-frames.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -584,9 +584,9 @@ Compare the memory allocated to set 10 values to zero:</p>
 <pre class="output" tabindex="0"><code># A tibble: 3 × 3
   expression   median mem_alloc
   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:byt&gt;
-1 base        574.3µs    7.63MB
-2 dplyr        1.35ms    9.21MB
-3 data.table 305.79µs    1.92MB</code></pre>
+1 base       530.55µs    7.63MB
+2 dplyr        1.38ms    9.21MB
+3 data.table 209.39µs    1.92MB</code></pre>
 </div>
 <p>The base version is wrapped in <code>{ d &lt;- df; ...; d }</code> so
 that, like the <code>dplyr</code> version, it makes a modified copy and
@@ -710,9 +710,9 @@ than either.</p>
 <pre class="output" tabindex="0"><code># A tibble: 3 × 3
   expression   median mem_alloc
   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:byt&gt;
-1 base          2.08s   130.9MB
-2 readr      766.61ms    34.5MB
-3 fread      108.62ms    25.6MB</code></pre>
+1 base          2.67s   130.9MB
+2 readr      626.39ms    34.5MB
+3 fread      111.67ms    25.6MB</code></pre>
 </div>
 <p><code>fread()</code> returns a <code>data.table</code>, but you can
 use <code>fread(..., data.table = FALSE)</code> if you’d rather have a
@@ -770,7 +770,7 @@ make?</li>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <ol style="list-style-type: decimal"><li>The three approaches return different classes (a named vector, a
 <code>tbl_df</code> and a <code>data.table</code>), so the default check
@@ -793,9 +793,9 @@ fails.</li>
 <pre class="output" tabindex="0"><code># A tibble: 3 × 3
   expression   median mem_alloc
   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:byt&gt;
-1 base         49.9ms    38.5MB
-2 dplyr        25.8ms    36.7MB
-3 data.table   21.4ms    27.5MB</code></pre>
+1 base         39.1ms    38.5MB
+2 dplyr        22.9ms    36.7MB
+3 data.table   10.9ms    27.5MB</code></pre>
 </div>
 <ol start="2" style="list-style-type: decimal"><li>
 <code>tapply()</code> sorts the groups alphabetically, but
@@ -844,9 +844,9 @@ they first appear in the data. Sort before comparing:</li>
 <pre class="output" tabindex="0"><code># A tibble: 3 × 3
   expression   median mem_alloc
   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:byt&gt;
-1 base          606ms    41.6MB
-2 dplyr         890ms    24.3MB
-3 data.table     50ms    30.6MB</code></pre>
+1 base        612.1ms    41.6MB
+2 dplyr       731.3ms    24.3MB
+3 data.table   40.8ms    30.6MB</code></pre>
 </div>
 <p>The gap between structures grows with the number of groups, so a
 benchmark on a few groups can be misleading if your real data has
@@ -1072,8 +1072,8 @@ any links that you are not going to use.
   "url": "https://bham-carpentries.github.io/pando-r/instructor/optimisation-data-frames.html",
   "identifier": "https://bham-carpentries.github.io/pando-r/instructor/optimisation-data-frames.html",
   "dateCreated": "2026-10-05",
-  "dateModified": "2026-12-01",
-  "datePublished": "2026-12-01"
+  "dateModified": "2026-12-08",
+  "datePublished": "2026-12-08"
 }
 
   </script><script>
