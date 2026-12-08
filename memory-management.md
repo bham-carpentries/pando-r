@@ -201,9 +201,9 @@ disabled.
 # A tibble: 3 × 6
   expression           min   median  `itr/sec` mem_alloc `gc/sec`
   <bch:expr>      <bch:tm> <bch:tm>      <dbl> <bch:byt>    <dbl>
-1 grow(n)           87.1ms   89.2ms       9.87     382MB   109.  
-2 pre_allocate(n)  418.6µs  424.8µs    2308.      99.1KB     4.00
-3 direct(n)          420ns  452.2ns 1683357.          0B     0   
+1 grow(n)            108ms    109ms       9.08     382MB   102.  
+2 pre_allocate(n)    321µs    328µs    2429.      99.1KB     6.67
+3 direct(n)          300ns    350ns 2036556.          0B     0   
 ```
 
 Note the orders of magnitude difference in the results. `pre_allocate(10000)`
