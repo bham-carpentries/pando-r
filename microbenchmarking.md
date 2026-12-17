@@ -52,8 +52,8 @@ sqrt_bench
 # A tibble: 2 × 6
   expression      min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 sqrt(x)      7.28µs   10.5µs    93054.    7.86KB     9.31
-2 x^0.5       12.62µs     13µs    69842.    7.86KB    14.0 
+1 sqrt(x)      7.27µs   10.5µs    93259.    7.86KB     9.33
+2 x^0.5       12.64µs   13.1µs    69819.    7.86KB    14.0 
 ```
 
 By default, `bench::mark()` runs each expression enough times to take 0.5 seconds. It also checks that each run returns the same value. 
@@ -87,7 +87,7 @@ plot(sqrt_bench) # requires ggplot2, tidyr and ggbeeswarm to be installed
 
 <img src="fig/microbenchmarking-rendered-unnamed-chunk-4-1.png" alt="" style="display: block; margin: auto;" />
 
-
+In the plot, `gc` refers to the levels of garbage collection. There might be none, or one of three levels. When there is garbage collection, the levels refer to how recently the objects were created. Level 0 happens most often and is a minor collection (objects allocated since the last collection), with level 1 (checking the two youngest generations) and level 2 (checking all generations) taking more work. 
 
 :::::: discussion
 
@@ -110,6 +110,7 @@ exp(log(x) / 2)
 ```
 
 :::: solution
+Note that the solution my vary, depending on the computer's hardware and operating system.
 
 ``` r
 bm <- bench::mark(
@@ -126,10 +127,10 @@ bm[order(bm$median), ]
 # A tibble: 4 × 6
   expression         min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr>    <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 sqrt(x)         7.29µs   7.44µs   122119.    7.86KB     36.6
-2 exp(log(x)/2)   9.86µs  10.15µs    96121.    7.86KB     19.2
-3 x^0.5          12.61µs  12.83µs    72959.    7.86KB     21.9
-4 x^(1/2)        12.73µs  13.15µs    73632.    7.86KB     14.7
+1 sqrt(x)         7.26µs   7.43µs   125075.    7.86KB     37.5
+2 exp(log(x)/2)   9.87µs  10.42µs    93475.    7.86KB     18.7
+3 x^0.5          12.63µs  12.84µs    72430.    7.86KB     21.7
+4 x^(1/2)        12.79µs  13.18µs    73547.    7.86KB     14.7
 ```
 ::::
 
@@ -224,15 +225,15 @@ bp
 # A tibble: 9 × 8
   expression     n     k      min   median `itr/sec` mem_alloc `gc/sec`
   <bch:expr> <dbl> <dbl> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-1 gl(n, k)      10   100   8.03µs   9.54µs    99955.    7.91KB     20.0
-2 gl(n, k)     100   100  57.66µs     62µs    15546.   81.36KB     36.9
-3 gl(n, k)    1000   100 548.25µs 609.67µs     1611.  809.06KB     39.1
-4 gl(n, k)      10    10   3.35µs   3.82µs   252071.      896B      0  
-5 gl(n, k)     100    10  11.83µs  12.88µs    75473.   11.05KB     30.2
-6 gl(n, k)    1000    10 126.39µs 131.19µs     7447.  105.94KB     24.1
-7 gl(n, k)      10     1   2.72µs    3.1µs   309543.        0B      0  
-8 gl(n, k)     100     1   7.23µs   8.03µs   120714.    4.02KB     12.1
-9 gl(n, k)    1000     1  80.01µs  81.96µs    11959.   35.62KB     12.8
+1 gl(n, k)      10   100   8.02µs   9.58µs   100376.    7.91KB     20.1
+2 gl(n, k)     100   100  54.81µs   60.1µs    16295.   81.36KB     39.1
+3 gl(n, k)    1000   100 554.35µs 627.24µs     1414.  809.06KB     32.3
+4 gl(n, k)      10    10   3.25µs   4.47µs   217959.      896B     21.8
+5 gl(n, k)     100    10  11.99µs  13.54µs    71109.   11.05KB     21.3
+6 gl(n, k)    1000    10 128.24µs 133.01µs     7357.  105.94KB     21.8
+7 gl(n, k)      10     1   2.75µs   3.12µs   308285.        0B      0  
+8 gl(n, k)     100     1   7.13µs   7.93µs   120949.    4.02KB     12.1
+9 gl(n, k)    1000     1  82.98µs  84.79µs    11550.   35.62KB     12.8
 ```
 
 ::::::: challenge
@@ -246,6 +247,8 @@ Looking at `bp` created above:
 
 ::: hint
 `plot(bp)` is useful for visualising all the benchmarks together.
+
+The order of the facets can be flipped by changing the order of the first two arguments to `bench::press` when creating `bp`.
 
 You can also rearrange the order of the rows (e.g. by `n` or `k` or `median`) to see patterns a different way.
 :::

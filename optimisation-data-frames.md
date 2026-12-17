@@ -124,9 +124,9 @@ show_bench(b)
 # A tibble: 3 × 3
   expression   median mem_alloc
   <bch:expr> <bch:tm> <bch:byt>
-1 base       389.64µs    7.63MB
-2 dplyr        1.01ms    9.21MB
-3 data.table 211.91µs    1.92MB
+1 base       375.87µs    7.63MB
+2 dplyr        1.03ms    9.21MB
+3 data.table  208.6µs    1.92MB
 ```
 
 The base version is wrapped in `{ d <- df; ...; d }` so that, like the `dplyr` version, it makes a modified copy and leaves `df` unchanged. To keep the updated the values in `tb`, we would have needed to reassign: `tb <- mutate(tb, value = replace(value, idx, 0))`.
@@ -213,9 +213,9 @@ show_bench(b)
 # A tibble: 3 × 3
   expression   median mem_alloc
   <bch:expr> <bch:tm> <bch:byt>
-1 base          2.46s   130.9MB
-2 readr      581.49ms    34.5MB
-3 fread      139.19ms    25.6MB
+1 base          2.57s   130.9MB
+2 readr      588.23ms    34.5MB
+3 fread      140.36ms    25.6MB
 ```
 
 `fread()` returns a `data.table`, but you can use `fread(..., data.table = FALSE)` if you'd rather have a `data.frame`, or convert the result with `as_tibble()`. This is still faster than using **readr**.
@@ -247,18 +247,29 @@ dt_res <- dt[, .(m = mean(value)), by = group]
 ### Grouped summaries (10 minutes)
 
 1. Use `bench::mark()` to compare the three approaches above. Why do you need `check = FALSE`?
-2. Check that the three approaches give the same means. Look at each result first: what class is it, and what order are the groups in?
+2. Check that the three approaches give the same means. Look at each result first: what class is it, and what order are the groups in? You will need to create an alphabetically ordered vector of means for each of `base_res` (see hint for this part of the solution, as requires some code which may not be familiar and has not been taught)
 3. Repeat the benchmark grouping by `site` (100,000 sites) instead of `group` (26 groups). What difference does this make?
+
+::: hint
+In part 2, to convert to ordered vectors:
+
+``` r
+base_sorted_means <- as.vector(base_res)
+dplyr_sorted_means <- dplyr_res |> arrange(group) |> pull(m)
+dt_sorted_means <- dt_res[order(group), m]
+```
+
+:::
 
 ::::::::::::::::::::::::::::::::: solution
 
-1. The three approaches return different classes (a named vector, a `tbl_df` and a `data.table`), so the default check fails.
+1. The three approaches return different classes (an array, a `tbl_df` and a `data.table`), so the default check fails.
 
 
 ``` r
 b <- bench::mark(
    base       = tapply(df$value, df$group, mean),
-   dplyr      = summarise(group_by(tb, group), m = mean(value)),
+   dplyr      = summarise(tb, m = mean(value), .by = group),
    data.table = dt[, .(m = mean(value)), by = group],
    check = FALSE
 )
@@ -269,29 +280,57 @@ show_bench(b)
 # A tibble: 3 × 3
   expression   median mem_alloc
   <bch:expr> <bch:tm> <bch:byt>
-1 base         42.9ms    38.5MB
-2 dplyr        22.1ms    36.7MB
-3 data.table   11.5ms    27.5MB
+1 base         39.9ms    38.5MB
+2 dplyr        16.9ms    27.1MB
+3 data.table   11.2ms    27.5MB
 ```
 
-2. `tapply()` sorts the groups alphabetically, but `data.table` and `dplyr` keeps them in the order they first appear in the data. Sort before comparing:
-
+2. First check classes:
 
 ``` r
-dt_sorted <- dt_res[order(group)]
-all.equal(unname(as.vector(base_res)), dplyr_res$m)
+class(base_res)
 ```
 
 ``` output
-[1] "Mean relative difference: 0.003139789"
+[1] "array"
 ```
 
 ``` r
-all.equal(dplyr_res$m, dt_sorted$m)
+class(dplyr_res)
 ```
 
 ``` output
-[1] "Mean relative difference: 0.003139789"
+[1] "tbl_df"     "tbl"        "data.frame"
+```
+
+``` r
+class(dt_res)
+```
+
+``` output
+[1] "data.table" "data.frame"
+```
+
+`tapply()` sorts the groups alphabetically, but **data.table** and **dplyr** with `.by = group` keeps them in the order they first appear in the data (note that the older **dplyr** syntax calling `group_by()` before `summarise()` *does* rearrange alphabetically). Sort before comparing:
+
+
+``` r
+base_sorted_means <- as.vector(base_res)
+dplyr_sorted_means <- dplyr_res |> arrange(group) |> pull(m)
+dt_sorted_means <- dt_res[order(group), m]
+all.equal(base_sorted_means, dplyr_sorted_means)
+```
+
+``` output
+[1] TRUE
+```
+
+``` r
+all.equal(dplyr_sorted_means, dt_sorted_means)
+```
+
+``` output
+[1] TRUE
 ```
 
 3. With 26 groups, all three are fast. With 100,000 groups, `data.table` is many times faster than the other two:
@@ -300,7 +339,7 @@ all.equal(dplyr_res$m, dt_sorted$m)
 ``` r
 b <- bench::mark(
    base       = tapply(df$value, df$site, mean),
-   dplyr      = summarise(group_by(tb, site), m = mean(value)),
+   dplyr      = summarise(tb, m = mean(value), .by = site),
    data.table = dt[, .(m = mean(value)), by = site],
    check = FALSE, iterations = 5
 )
@@ -311,9 +350,9 @@ show_bench(b)
 # A tibble: 3 × 3
   expression   median mem_alloc
   <bch:expr> <bch:tm> <bch:byt>
-1 base        589.4ms    41.6MB
-2 dplyr         910ms    24.3MB
-3 data.table   35.1ms    30.6MB
+1 base          593ms    41.6MB
+2 dplyr         854ms    24.5MB
+3 data.table     35ms    30.6MB
 ```
 
 The gap between structures grows with the number of groups, so a benchmark on a few groups can be misleading if your real data has many.
