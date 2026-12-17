@@ -380,7 +380,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Case study: Monopoly</h1>
-        <p>Last updated on 2026-12-08 |
+        <p>Last updated on 2026-12-17 |
 
         <a href="https://github.com/bham-carpentries/pando-r/edit/main/episodes/monopoly.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -479,6 +479,7 @@ to view the source code. Copy the code to a new .R file and rename the
 function <code>move_square2</code>.</p>
 <p>Edit <code>move_square2()</code> to speed up the bottlenecks
 identified in the previous challenge within that function.</p>
+<p>Make at least <strong>three</strong> optimisations to the code.</p>
 <p>Take into account the optimisations discussed in the <a href="optimisation-base-r.html">base R optimisations</a> and <a href="memory-management.html">memory management</a> episodes.</p>
 </div>
 </div>
@@ -593,8 +594,8 @@ disabled.</code></pre>
 <pre class="output" tabindex="0"><code># A tibble: 2 × 6
   expression                          min   median `itr/sec` mem_alloc `gc/sec`
   &lt;bch:expr&gt;                     &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt; &lt;bch:byt&gt;    &lt;dbl&gt;
-1 run(n, efficient::move_square)  208.1ms    213ms      4.71    5.62MB     28.3
-2 run(n, move_square2)             11.9ms     13ms     69.5   150.14KB     31.8</code></pre>
+1 run(n, efficient::move_square)    199ms  210.1ms      4.79    5.62MB     28.7
+2 run(n, move_square2)             11.9ms   12.9ms     69.8   150.14KB     33.0</code></pre>
 </div>
 </div>
 </div>
@@ -657,7 +658,7 @@ any links that you are not going to use.
         <p>Materials licensed under <a href="LICENSE.html">CC-BY 4.0</a> by the authors</p>
 
         <p>Template licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="external-link">CC-BY 4.0</a> by <a href="https://carpentries.org/" class="external-link">The Carpentries</a></p>
-        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.2)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
+        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.3)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
 		</div>
 		</footer></div> <!-- / div.container -->
 	<div id="to-top">
@@ -679,8 +680,8 @@ any links that you are not going to use.
   "url": "https://bham-carpentries.github.io/pando-r/instructor/monopoly.html",
   "identifier": "https://bham-carpentries.github.io/pando-r/instructor/monopoly.html",
   "dateCreated": "2026-10-05",
-  "dateModified": "2026-12-08",
-  "datePublished": "2026-12-08"
+  "dateModified": "2026-12-17",
+  "datePublished": "2026-12-17"
 }
 
   </script><script>
