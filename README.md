@@ -25,7 +25,9 @@ The [Software Carpentry - R](https://www.birmingham.ac.uk/research/arc/bear/trai
 
 Duration: 6 hours (over two half days)
 
-There are two pilot sessions planned for this lesson, with registration for both open on eventbrite:
-
+There were two pilots of the course taught in late 2026, with Ella Kaye (@EllaKaye) as the instructor, and Heather Turner (@hturner), Liz Ing-Simmons (@liz-is) and Jost Migenda (@JostMigenda) as helpers.
+ 
 - [November 16th and 18th 2026, 1pm-4pm both days (attend both sessions), University of Birmingham](https://www.eventbrite.co.uk/e/profiling-and-optimisation-in-r-tickets-2002285123705)
 - [December 2nd 1pm-4pm and December 3rd 10am-1pm, (attend both sessions), KCL](https://www.eventbrite.co.uk/e/profiling-and-optimisation-in-r-tickets-2002426609894)
+
+There are slides that can be used when teaching the course in-person: [Slides](https://bham-carpentries.github.io/pando-r-slides/), [GitHub](https://github.com/bham-carpentries/pando-r-slides)

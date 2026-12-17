@@ -2,10 +2,6 @@
 site: sandpaper::sandpaper_site
 ---
 
-::: callout
-This course is still under active development.
-:::
-
 **Welcome to Performance Profiling & Optimisation (R) Training!**
 
 This course is designed for researchers who want to write efficient R code. It focuses on practical skills for identifying computationally expensive functions and lines of code through profiling, applying best practices for writing performant code, and measuring improvements through benchmarking. You may already be working with large datasets, complex simulations, or have R scripts which take a while to run and you expect that it is possible that the code could be faster. Whether you want to speed up your code because you are frustrated with its slowness, care about the environmental impact of compute, or because you want to reduce the resources you require on HPC, this course will help you adopt coding practices that are more efficient and sustainable.

@@ -72,7 +72,7 @@ library(tidyr)
 plot(sqrt_bench) # requires ggplot2, tidyr and ggbeeswarm to be installed 
 ```
 
-
+In the plot, `gc` refers to the levels of garbage collection. There might be none, or one of three levels. When there is garbage collection, the levels refer to how recently the objects were created. Level 0 happens most often and is a minor collection (objects allocated since the last collection), with level 1 (checking the two youngest generations) and level 2 (checking all generations) taking more work. 
 
 :::::: discussion
 
@@ -95,6 +95,7 @@ exp(log(x) / 2)
 ```
 
 :::: solution
+Note that the solution my vary, depending on the computer's hardware and operating system.
 ```{r}
 bm <- bench::mark(
   sqrt(x),
@@ -198,6 +199,8 @@ Looking at `bp` created above:
 
 ::: hint
 `plot(bp)` is useful for visualising all the benchmarks together.
+
+The order of the facets can be flipped by changing the order of the first two arguments to `bench::press` when creating `bp`.
 
 You can also rearrange the order of the rows (e.g. by `n` or `k` or `median`) to see patterns a different way.
 :::

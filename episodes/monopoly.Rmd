@@ -59,6 +59,8 @@ Most time in `simulate_monopoly()` is spent in the function `move_square()`. Use
 
 Edit `move_square2()` to speed up the bottlenecks identified in the previous challenge within that function.
 
+Make at least **three** optimisations to the code.
+
 Take into account the optimisations discussed in the [base R optimisations](episodes/optimisation-base-r.Rmd) and [memory management](episodes/memory-management.Rmd) episodes.
 
 :::::: hint

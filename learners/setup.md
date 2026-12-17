@@ -62,6 +62,8 @@ install.packages(c(
   "profvis", 
   "bench", 
   "tinytest", 
+  "dplyr",
+  "data.table",
   "futurize", 
   "tictoc",
   "ggplot2",

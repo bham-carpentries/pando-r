@@ -138,6 +138,10 @@ It contains the same information as the flame graph, but is useful for large or 
 
 Profiling also records memory usage. Creating unnecessary objects is not efficient: it takes time as well as compute resources. 
 
+::: callout
+You may not have access to memory profiling if running the code on service-on-demand, e.g. RStudio in the cloud, university HPC.
+:::
+
 To demonstrate memory profiling we can consider a loop that combines values. 
 As it is a small code snippet, we can pass to `profvis()` directly:
 
@@ -166,6 +170,11 @@ Download <a href="files/travelling-salesperson.R" download>the travelling salesp
 
 > The travelling salesperson problem aims to optimise the route for a scenario where a salesperson is requires to travel between N locations.
 > They wish to travel to each location exactly once, in any order, whilst minimising the total distance travelled.
+>
+>
+> ![Dots representing locations to visit](fig/cities.svg.webp){width="40%" fig-alt="Dots representing locations to visit" fig-align="left"}
+>
+> ![Dots representing locations to visit with the shortest path mapped](fig/cities-solved.svg.webp){width="40%" fig-alt="Dots representing locations to visit with the shortest path mapped" fig-align="left"}
 >
 > The provided implementation uses a naive brute-force approach.
 
